@@ -387,22 +387,40 @@
     <summary id="helpSummary">Como usar o editor</summary>
     <div class="seo-intro">
       <h2 id="aboutTitle">Como editar seu save</h2>
-      <p class="seo-lead">Clique na área de arquivo no topo da página ou arraste seu save até ela. Faça as alterações, escolha <strong>Baixar save</strong> e confira o resumo antes de baixar.</p>
+      <ol class="guia-passos">
+        <li><strong>Abra o save:</strong> clique na área de arquivo no topo ou arraste o arquivo (ou o .zip) até ela.</li>
+        <li><strong>Edite:</strong> use as abas <strong>Garagem</strong>, <strong>Perfil e saldo</strong>, <strong>Desbloqueios</strong> e <strong>Mapa</strong>.</li>
+        <li><strong>Baixe:</strong> clique em <strong>Baixar save</strong>, confira o resumo e confirme.</li>
+      </ol>
+      <p class="seo-lead">Tudo é feito no seu navegador: o save não é enviado para nenhum servidor. Guarde sempre uma cópia do arquivo original.</p>
     </div>
     <h2 id="faq" class="faq-title">Guia rápido e dúvidas</h2>
     <div class="faq-grid">
-      <article class="faq-col"><h3>Onde fica meu perfil no Windows?</h3><p>Pressione <strong>Win + R</strong>, cole <code>%LOCALAPPDATA%\NFS Underground 2</code> e abra a pasta do seu perfil. Carregue o arquivo sem extensão que tem o nome do jogador. Guarde uma cópia do original antes de substituí-lo pelo arquivo baixado.</p></article>
-      <article class="faq-col"><h3>Como abro um save da versão web?</h3><p>Exporte o ZIP do jogo e abra o arquivo inteiro no editor. O GARAGE.DAT do nfsu2.xyz acrescenta as vagas 6–10. O GARAGE2.DAT contém as vagas 11–20. Depois da edição, baixe o ZIP e importe-o no jogo pela opção <strong>Restore</strong>.</p></article>
-      <article class="faq-col"><h3>Como altero meu dinheiro?</h3><p>Em <strong>Perfil e saldo</strong>, digite o valor desejado e clique em <strong>Definir</strong>. O botão <strong>Saldo máximo</strong> define o saldo como $99.999.999.</p></article>
-      <article class="faq-col"><h3>Como uso o 350Z da Rachel ou o GTO do Caleb?</h3><p>Na vaga desejada, abra o catálogo, pesquise o modelo e confirme a escolha. Se já houver um carro naquela vaga, a predefinição o substituirá.</p></article>
-      <article class="faq-col"><h3>O que muda ao concluir 100% da carreira?</h3><p>As corridas da história passam a constar como vencidas, todas as etapas são concluídas e o saldo passa a ser de pelo menos $777.777. Para liberar apenas peças ou lojas e continuar disputando as corridas, use <strong>Desbloqueios da carreira</strong>.</p></article>
-      <article class="faq-col"><h3>Como instalo as peças únicas do Outrun?</h3><p>Selecione as peças no painel da vaga do carro. Cada veículo guarda sua própria configuração de peças únicas e de kits de carroceria larga.</p></article>
-      <article class="faq-col"><h3>Como libero as vagas da garagem?</h3><p>Clique em <strong>Liberar as 5 vagas</strong>. O desbloqueio funciona desde a primeira etapa e preserva as corridas ativas.</p></article>
-      <article class="faq-col"><h3>Para que servem os ajustes do dinamômetro?</h3><p>Escolha uma curva de potência máxima, aceleração para arrancada ou torque em média rotação para drift. O editor ajusta a ECU e o turbo para os cinco tipos de prova e preserva as relações de marcha. Em <strong>Ajustes da vaga</strong> você vê a curva atual no gráfico e pode regular cada ponto em <strong>Ajuste manual</strong>.</p></article>
-      <article class="faq-col"><h3>O que faz o nível 3 de desempenho?</h3><p>O nível extremo instala os pacotes de desempenho compatíveis, marca as peças como adquiridas nas lojas e preserva os para-choques e aerofólios instalados.</p></article>
-      <article class="faq-col"><h3>Como transfiro a preparação para outro save?</h3><p>Exporte o arquivo .json na vaga do carro preparado. Abra o outro save, escolha a vaga de destino e importe o .json para aplicar o kit, a pintura, os vinis e os ajustes.</p></article>
-      <article class="faq-col"><h3>Quais códigos posso digitar na tela inicial do PC?</h3><p>Na tela “Press Enter”, <code>regmebaby</code> concede $20.000 iniciais e <code>ordermebaby</code> concede $1.000 e libera o Skyline e o RX-8 na corrida rápida. <code>opendoors</code> libera áreas da cidade, <code>gimmevisual1</code> e <code>gimmevisual2</code> liberam itens visuais, e <code>needperformance1</code> e <code>needperformance2</code> liberam níveis de desempenho.</p></article>
-      <article class="faq-col"><h3>Como o editor verifica a integridade?</h3><p>O editor verifica as três somas CRC-32 ao abrir o arquivo e avisa se houver divergência. Ao baixar o save editado, as três somas são recalculadas.</p></article>
+
+      <h3 class="faq-grupo">Abrir e baixar</h3>
+      <article class="faq-col"><h3>Quais saves posso abrir?</h3><p><strong>PC:</strong> o arquivo do perfil ou um .zip. <strong>PlayStation 2:</strong> .max, .xps, .sps, .psu, .psv ou .zip com a pasta do save. <strong>GameCube:</strong> .gci. <strong>Xbox:</strong> .zip com a pasta UDATA. O editor reconhece o formato sozinho.</p></article>
+      <article class="faq-col"><h3>Onde fica meu save no Windows?</h3><p>Pressione <strong>Win + R</strong>, cole <code>%LOCALAPPDATA%\NFS Underground 2</code> e abra a pasta do perfil. O save é o arquivo sem extensão com o nome do jogador.</p></article>
+      <article class="faq-col"><h3>Como uso o save do jogo no navegador (nfsu2.xyz)?</h3><p>No jogo, em <strong>Jogos salvos</strong>, clique em <strong>Baixar backup</strong> e abra o .zip inteiro aqui. Depois de editar, baixe e use <strong>Restaurar</strong> na mesma tela.</p></article>
+      <article class="faq-col"><h3>Meu .zip tem vários perfis. Como escolho?</h3><p>Use a caixa <strong>Perfil:</strong>, no topo da página. Você pode editar um, trocar para outro e baixar todos os editados de uma vez.</p></article>
+      <article class="faq-col"><h3>Como converto para outro console?</h3><p>Clique na <strong>seta ao lado de Baixar save</strong> e escolha em <strong>Baixar como</strong>: PC ou navegador, PS2 (EUA ou Europa) ou GameCube (EUA ou Alemanha). Opções e recordes não são levados, e saves de PC perdem as vagas 6 a 20 e os mods. Não dá para gerar arquivo de Xbox nem .psv de PS3.</p></article>
+      <article class="faq-col"><h3>Que nome o arquivo baixado tem?</h3><p>O nome do perfil seguido de <strong>NFSU2 - @ERICLESGAMER</strong>. No PC, o arquivo dentro do .zip continua com o nome do perfil, como o jogo exige.</p></article>
+      <article class="faq-col"><h3>Errei. Como volto atrás?</h3><p><strong>Desfazer</strong> (ou <strong>Ctrl + Z</strong>) volta uma alteração. Na seta ao lado de Baixar save, <strong>Restaurar original</strong> descarta tudo e <strong>Gerar .bak</strong> baixa também uma cópia do arquivo original.</p></article>
+
+      <h3 class="faq-grupo">Garagem</h3>
+      <article class="faq-col"><h3>Como troco o carro de uma vaga?</h3><p>Clique na foto do carro ou em <strong>Trocar carro</strong>, pesquise o modelo no catálogo e confirme. O carro escolhido <strong>substitui</strong> o que estava na vaga. O catálogo inclui o 350Z da Rachel e o GTO do Caleb.</p></article>
+      <article class="faq-col"><h3>Como mudo um carro de vaga?</h3><p>Arraste o carro até outra vaga e confirme. A preparação vai junto com ele, inclusive a versão especial de mod do nfsu2.xyz, que aparece depois de abrir o save baixado.</p></article>
+      <article class="faq-col"><h3>Como libero mais vagas?</h3><p><strong>Liberar as 5 vagas</strong> abre as vagas da carreira. As vagas 6 a 10 ficam no GARAGE.DAT e as 11 a 20 no GARAGE2.DAT, que só existem no nfsu2.xyz.</p></article>
+      <article class="faq-col"><h3>O que posso ajustar no carro?</h3><p>Em <strong>Ajustes da vaga</strong> há as peças únicas do Outrun, o nível 3 de desempenho e o dinamômetro, com curvas prontas (potência, arrancada ou drift) e ajuste manual ponto a ponto.</p></article>
+      <article class="faq-col"><h3>Como passo a preparação para outro save?</h3><p>Exporte o .json na vaga do carro preparado. No outro save, escolha a vaga de destino e importe o arquivo.</p></article>
+      <article class="faq-col"><h3>Para que serve "Ver no YouTube"?</h3><p>Abre um vídeo do carro em outra aba, para você conhecer o modelo antes de escolher.</p></article>
+
+      <h3 class="faq-grupo">Perfil, desbloqueios e mapa</h3>
+      <article class="faq-col"><h3>Como altero nome e dinheiro?</h3><p>Na aba <strong>Perfil e saldo</strong>. O nome aceita até 7 caracteres sem acento. Para o dinheiro, digite o valor e clique em <strong>Definir</strong>, ou use os botões prontos. Em saves de console, o nome só muda ao converter de formato.</p></article>
+      <article class="faq-col"><h3>O que posso desbloquear?</h3><p>Vinis, carroceria, acessórios, peças de desempenho e as lojas da etapa atual, sem mexer nas suas corridas.</p></article>
+      <article class="faq-col"><h3>O que muda ao concluir 100% da carreira?</h3><p>Todas as etapas e corridas passam a constar como vencidas e somem do mapa, e o saldo sobe para pelo menos $777.777. Seus carros e ajustes são mantidos.</p></article>
+      <article class="faq-col"><h3>Como escolho onde começar no jogo?</h3><p>Na aba <strong>Mapa</strong>, clique em um ícone ou em qualquer rua. A seta verde mostra o lugar escolhido e a laranja, onde o save está agora. Em <strong>Carro</strong>, escolha com qual carro começar. Vale no próximo download.</p></article>
+      <article class="faq-col"><h3>Posso guardar um lugar meu?</h3><p>Sim. Pare o carro no lugar dentro do jogo, salve, abra esse save aqui e clique em <strong>Guardar o lugar deste save</strong>. Ele fica salvo neste navegador.</p></article>
+      <article class="faq-col"><h3>Onde mudo o tema e os sons?</h3><p>No ícone de configurações, no topo, acima do título da garagem.</p></article>
     </div>
   </details>
   <script src="js/app.bundle.min.js"></script>

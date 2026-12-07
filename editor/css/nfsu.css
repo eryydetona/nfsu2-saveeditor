@@ -403,3 +403,7 @@ body.save-console #tabExtGarage, body.save-console #tabExt2Garage, body.save-con
 /* Carro e lugar ficam no alto da aba Mapa */
 #panelMap #painelInicio { flex:none; margin:0; border:0; border-bottom:1px solid var(--border-strong); border-radius:0; }
 #panelMap #painelInicio small { display:none; }
+
+/* guia "Como usar o editor" */
+#about .faq-grid > .faq-grupo { grid-column:1 / -1; margin:18px 0 0; color:var(--accent-amber); font-style:italic; font-size:1.15rem; border-bottom:1px solid var(--border-strong); padding-bottom:6px; }
+#about .guia-passos { margin:0 0 12px; padding-left:22px; line-height:1.9; }
