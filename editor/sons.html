@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escolher os sons · Editor de saves NFSU2</title>
+  <link rel="icon" href="assets/jogo/favicon.png?v=2">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Ubuntu:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/guias.css">
+  <style>
+    .linha-som { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-subtle); }
+    .linha-som select { padding:6px 10px; color:var(--text-primary); background:var(--bg-input); border:1px solid var(--border-strong); border-radius:6px; }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./"><img class="brand-logo" src="assets/jogo/logo.png" alt="Need for Speed Underground 2"><span class="brand-title">Editor de saves</span></a>
+      <nav class="site-nav"><a class="btn btn-primary btn-sm" href="./">Abrir editor</a></nav>
+    </header>
+    <main>
+      <article class="article">
+        <h1>Escolher os sons</h1>
+        <p class="lead">São os sons de menu do próprio jogo. Ouça e escolha qual toca em cada ação. A escolha fica salva neste navegador; recarregue o editor para usar.</p>
+        <div id="linhas"></div>
+        <p><button type="button" class="btn sem-som" id="voltar">Voltar ao padrão</button></p>
+      </article>
+    </main>
+  </div>
+  <script src="js/sons.js"></script>
+  <script>
+    const acoes = { clique: 'Clicar em um botão', aba: 'Mudar de aba', escolher: 'Escolher carro', aplicar: 'Aplicar uma alteração', liberar: 'Desbloquear', desfazer: 'Desfazer, cancelar ou fechar', salvar: 'Baixar o save' };
+    const linhas = document.getElementById('linhas');
+    function montar() {
+      linhas.replaceChildren(...Object.entries(acoes).map(([chave, nome]) => {
+        const linha = document.createElement('div');
+        linha.className = 'linha-som';
+        const rotulo = document.createElement('span');
+        rotulo.textContent = nome;
+        const select = document.createElement('select');
+        select.setAttribute('aria-label', nome);
+        for (let n = 1; n <= 18; n++) select.add(new Option('Som ' + n, n));
+        select.value = sonsDoJogo.numeroDe(chave);
+        const ouvir = document.createElement('button');
+        ouvir.type = 'button';
+        ouvir.className = 'btn btn-sm sem-som';
+        ouvir.textContent = '▶ Ouvir';
+        ouvir.onclick = () => sonsDoJogo.tocarNumero(Number(select.value));
+        select.onchange = () => {
+          const escolha = JSON.parse(localStorage.getItem('sons-escolha') || '{}');
+          escolha[chave] = Number(select.value);
+          localStorage.setItem('sons-escolha', JSON.stringify(escolha));
+          sonsDoJogo.tocarNumero(escolha[chave]);
+        };
+        linha.append(rotulo, select, ouvir);
+        return linha;
+      }));
+    }
+    document.getElementById('voltar').onclick = () => { localStorage.removeItem('sons-escolha'); montar(); };
+    montar();
+  </script>
+</body>
+</html>

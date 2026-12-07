@@ -1,0 +1,65 @@
+:root { --font-sans: Inter, "Segoe UI", Arial, sans-serif; }
+html, body {height:auto;min-height:100%;font-size:16px;overflow:visible}
+.app-shell {width:min(100%,1360px);max-width:none;height:auto;min-height:0;padding:0 clamp(16px,4vw,58px) 18px;gap:0}
+.studio-header,.studio-header-actions,.studio-wordmark,.hero-actions,.studio-nav {display:flex;align-items:center}
+.studio-header {justify-content:space-between;gap:1rem;min-height:80px}
+.studio-header-actions {gap:8px}.studio-header .btn,.file-options summary {font-size:.88rem;min-height:38px}
+.studio-wordmark {gap:12px;line-height:1.2}
+.studio-wordmark b,.studio-wordmark span:not(.studio-mark) {display:block}
+.studio-wordmark b {font-size:1.02rem}.studio-wordmark span:not(.studio-mark){color:var(--text-secondary);font-size:.8rem}
+.studio-mark {background:#f3c542;color:#161815;font:bold italic 1.45rem/1 Arial,sans-serif;padding:8px 10px;letter-spacing:-2px;transform:skewX(-7deg)}
+.file-options {position:relative}.file-options summary {cursor:pointer;display:flex;align-items:center;padding:6px 12px;border:1px solid var(--border-strong);border-radius:6px}.file-options summary::after,.adjust-slot::after{content:"▾";margin-left:8px}.file-options summary::-webkit-details-marker{display:none}
+.options-menu {position:absolute;z-index:20;right:0;top:calc(100% + 6px);width:min(280px,86vw);display:grid;gap:10px;background:var(--bg-panel);border:1px solid var(--border-strong);border-radius:8px;padding:14px;box-shadow:var(--shadow-float)}
+.options-menu .path-helper{display:block}.options-menu .path-box{display:none}.options-menu .is-reserved.hidden,.hero-actions .select-zip.hidden{display:none!important}
+.garage-hero {background:#16191c url('https://static.wikia.nocookie.net/nfs/images/a/a0/NFSUG2_Nissan_350Z_Stock_F.jpg/revision/latest/scale-to-width-down/1600?path-prefix=en') center 59%/cover no-repeat;position:relative;isolation:isolate;border-radius:14px;overflow:hidden;display:flex;align-items:center;min-height:clamp(330px,39vw,480px);color:white}
+.garage-hero::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,11,14,.88),rgba(9,11,14,.6) 36%,transparent 74%);z-index:-1}
+.hero-content {padding:clamp(22px,4.3vw,65px);width:min(690px,100%)}
+.hero-content h1 {font-family:"Arial Narrow",var(--font-sans);font-size:clamp(2.3rem,5.3vw,4.8rem);line-height:1.02;letter-spacing:-.054em;max-width:9em;text-wrap:balance}
+.hero-content p {margin:.9rem 0 1.5rem;font-size:1.02rem;color:#e0e1df;max-width:29rem}
+.hero-actions {gap:12px;flex-wrap:wrap}.hero-actions .topbar-load {display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.hero-actions .drop-zone {width:auto;min-height:46px;cursor:pointer;display:flex;align-items:center;background:#f3c542;color:#171914;border:1px solid #f3c542;border-radius:6px;padding:9px 16px!important}
+.hero-actions .drop-labels strong {color:inherit;font-size:.95rem}.hero-actions .drop-labels small{color:#33362e;font-size:.76rem}.hero-actions .drop-icon {display:none}
+.hero-actions .select-zip {position:static;transform:none;width:100%;max-width:280px}.hero-actions #btnLoadDemo{min-height:43px;color:#fff;background:#16191cab;border-color:#889092;font-size:.88rem}
+.hero-content #integrityBadge {display:inline-flex;margin-top:8px}.hero-content #integrityBadge.status-idle{display:none}
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .garage-hero {min-height:185px;background-position:center 58%}
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .hero-content {padding:24px clamp(22px,3vw,46px)}
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .hero-content h1 {font-size:clamp(1.8rem,3.6vw,3rem);margin-bottom:12px;max-width:none}
+.app-shell:has(.dashboard-grid:not(.is-disabled)) #garageLead,.app-shell:has(.dashboard-grid:not(.is-disabled)) #btnLoadDemo {display:none}
+.studio-nav {gap:clamp(8px,3vw,34px);border-bottom:1px solid var(--border-strong);margin:17px 0}
+.studio-nav button {font:600 .95rem var(--font-sans);color:var(--text-secondary);padding:13px 3px 12px;background:transparent;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.studio-nav button[aria-current]{border-color:var(--accent-amber);color:var(--text-primary)}
+.dashboard-grid, .dashboard-grid:not(.is-disabled) {display:block;min-height:0;flex:none}
+.dashboard-grid.is-disabled,.app-shell:has(.is-disabled) .studio-nav{display:none}
+.dashboard-grid [hidden] {display:none!important}
+#panelProfile:not([hidden]),#panelUnlocks:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}
+#panelGarage>.card {background:none;border:0;box-shadow:none;overflow:visible}
+.garage-header {flex-wrap:wrap;background:none;padding:8px 0 18px;justify-content:space-between;gap:12px;border:0}
+.garage-header h2{font-size:1.5rem;letter-spacing:-.04em}.subtitle-inline{font-size:.9rem}
+.garage-slots-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;padding:0;overflow:visible}
+.garage-slots-list>:not(.slot-card){grid-column:1/-1}
+.slot-card {min-width:0;gap:13px;padding:16px;border-radius:10px;background:var(--bg-panel);height:auto}
+.slot-card .slot-title-group{flex-wrap:wrap}.slot-card .slot-car-name{white-space:normal;font-size:1rem}.slot-card .region-badge{display:none}
+.slot-card .slot-controls-row {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.slot-card .slot-control-item {flex:1 1 180px}.slot-card .slot-control-item:has(.sel-slot-inject){order:-2}
+.adjust-slot {order:-1;font-size:.85rem;min-height:38px}.adjust-slot[aria-expanded="true"]::after{content:"▴"}
+.slot-card:has(.adjust-slot):not(.show-adjustments) .slot-control-item:not(:has(.sel-slot-inject)),
+.slot-card:has(.adjust-slot):not(.show-adjustments) .slot-patch-actions,
+.slot-card:has(.adjust-slot):not(.show-adjustments) .slot-v11-row {display:none}
+.slot-card.status-locked .slot-control-item,.slot-card.status-locked .slot-v11-row,.slot-card.status-locked .slot-patch-actions button:disabled {display:none}
+.slot-card .slot-patch-actions {flex-wrap:wrap}
+.slot-card .slot-v11-row{flex-wrap:wrap}.slot-uniques-group{flex-wrap:wrap}
+.app-footer{margin-top:24px;height:auto;justify-content:space-between;flex-wrap:wrap;gap:12px}.footer-legal{white-space:normal;flex-wrap:wrap;gap:10px}.footer-legal>span{white-space:normal}
+#about {width:min(100% - 32px,1240px);margin:0 auto 24px;padding:14px 18px}#helpSummary{cursor:pointer;color:var(--text-secondary);font-weight:600}
+#about .seo-intro{margin-top:16px}
+@media(max-width:850px) {
+ .garage-slots-list,#panelProfile:not([hidden]),#panelUnlocks:not([hidden]){grid-template-columns:minmax(0,1fr)}
+ .studio-header{min-height:70px}.slot-card{padding:14px}.garage-hero{background-position:62% center}
+}
+@media(max-width:560px){
+ .app-shell{padding:0 12px 12px}.studio-header{flex-wrap:wrap;padding:12px 0;gap:9px}.studio-header-actions{gap:5px}.studio-header .btn,.file-options summary{font-size:.78rem;padding:6px 8px}
+ .garage-hero{min-height:320px;align-items:end}.hero-content{padding:20px}.garage-hero::before{background:linear-gradient(0deg,rgba(8,10,13,.97),rgba(8,10,13,.68) 56%,rgba(8,10,13,.12))}
+ .hero-content p{margin:.6rem 0 1rem;font-size:.93rem}.hero-content h1{font-size:2.45rem}.hero-actions{gap:7px}.studio-nav{justify-content:space-between;margin:8px 0}.studio-nav button{font-size:.86rem}
+ .garage-global-actions,.garage-mode-tabs{flex-wrap:wrap}.slot-top-row{align-items:start}.slot-title-group{gap:6px}.slot-badges-right{flex-shrink:0}
+}
+.garage-section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+@media(max-width:850px){.garage-section{grid-template-columns:minmax(0,1fr)}}

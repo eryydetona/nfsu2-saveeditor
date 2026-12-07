@@ -1,0 +1,39 @@
+/* Guias com o mesmo visual do editor. Carregado depois de style.css e landing.css. */
+:root, :root[data-theme="dark"] {
+  --bg-main:#080A0D; --bg-panel:rgba(8,10,13,.88); --bg-card-inner:#1A1E26; --bg-input:#0B0D11; --bg-hover:#252A34;
+  --border-subtle:rgba(139,147,161,.28); --border-strong:rgba(139,147,161,.55);
+  --text-primary:#ECEFF4; --text-secondary:#C2C9D6; --text-muted:#8B93A1;
+  --accent-amber:#C5E884; --accent-amber-hover:#D5F29B; --accent-amber-dim:rgba(197,232,132,.13); --accent-amber-border:rgba(197,232,132,.45);
+  --radius-lg:12px; --radius-md:8px;
+  --font-sans:"Ubuntu",system-ui,sans-serif; --font-titulo:"Space Grotesk",system-ui,sans-serif;
+}
+html { background:#080A0D; }
+body { background:none; color:var(--text-primary); font-family:var(--font-sans); }
+body::before { content:''; position:fixed; inset:0; z-index:-1;
+  background:linear-gradient(rgba(8,10,13,.66),rgba(8,10,13,.8)), url('../assets/fundo-cidade.jpg') center 25%/cover no-repeat; }
+.site-header, .article, .site-footer { border-color:var(--border-strong); }
+.site-header .brand { display:flex; flex-direction:column; align-items:flex-start; gap:2px; }
+.brand-logo { display:block; height:64px; width:auto; max-width:100%; }
+.brand-title { font-size:12px; font-weight:400; color:var(--text-secondary); }
+.article h1, .article h2, .guide-card .gc-title, .final-title, .btn, .privacy-pill { font-family:var(--font-titulo); font-style:italic; }
+.article h1, .article h2, .final-cta .final-title { color:var(--accent-amber); }
+.site-nav .btn, .article .btn { display:inline-flex; align-items:center; gap:8px; padding:8px 22px; border-radius:999px; font-weight:700; }
+.article a.btn-primary, .btn-primary { background:var(--accent-amber); border-color:var(--accent-amber); color:#1A2408; }
+.site-nav .btn::before { content:''; width:26px; height:18px; background:url('../assets/jogo/garagem.png') center/contain no-repeat; filter:brightness(0) opacity(.75); }
+.guide-card { position:relative; padding-left:62px; }
+.guide-card::before { content:''; position:absolute; left:12px; top:50%; width:40px; height:28px; transform:translateY(-50%); background:url('../assets/jogo/guias.png') center/contain no-repeat; }
+.guide-card[href*="save-file"]::before { background-image:url('../assets/jogo/salvar.png'); }
+.guide-card[href*="money"]::before { background-image:url('../assets/jogo/compra.png'); }
+.guide-card[href*="garage"]::before { background-image:url('../assets/jogo/garagem.png'); }
+.guide-card[href*="rachel"]::before, .guide-card[href*="all-cars"]::before { background-image:url('../assets/jogo/carros.png'); }
+.guide-card[href*="outrun"]::before { background-image:url('../assets/jogo/motor.png'); }
+.guide-card[href*="career"]::before, .guide-card[href*="100-percent"]::before { background-image:url('../assets/jogo/destaque.png'); }
+.guide-card[href*="shops"]::before { background-image:url('../assets/jogo/mapa.png'); }
+.guide-card[href*="vinyls"]::before { background-image:url('../assets/jogo/vinil.png'); }
+.guide-card[href*="not-loading"]::before { background-image:url('../assets/jogo/ajuda.png'); }
+.guide-card[href*="cheat"]::before { background-image:url('../assets/jogo/opcoes.png'); }
+.guide-card .gc-sub { color:var(--text-secondary); }
+.privacy-pill { border-radius:999px; color:var(--text-primary); background:var(--bg-input); border:1px solid var(--border-strong); }
+.site-footer { color:var(--text-secondary); font-size:12px; }
+.site-footer strong { color:var(--text-primary); }
+.link-amber { color:var(--accent-amber); }

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFS Underground 2 · Editor de saves</title>
+  <meta name="description" content="Edite no navegador o dinheiro, os carros e o progresso da sua carreira no Need for Speed Underground 2.">
+  <meta name="application-name" content="Editor de saves do NFSU2">
+  <meta name="theme-color" content="#080A0D">
+  <link rel="icon" type="image/png" href="assets/jogo/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/car-picker.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Ubuntu:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/nfsu.css">
+</head>
+<body>
+  <div class="cenario" aria-hidden="true"></div>
+  <div class="app-shell">
+    <noscript>
+      <div class="noscript-note">
+        <strong>Editor de saves do NFSU2</strong> é um editor gratuito para Need for Speed Underground 2. Altere seu saldo, libere vagas na garagem e instale peças únicas do Outrun. Ative o JavaScript para usar o editor no navegador.
+      </div>
+    </noscript>
+    
+
+    <header class="hud">
+      <div class="hud-top">
+        <div class="studio-wordmark"><img class="logo" src="assets/jogo/logo.png" alt="Need for Speed Underground 2"><span class="marca-sub">Editor de saves</span></div>
+        <div class="hud-titulo">
+          <details class="config-pagina"><summary title="Configurações da página" aria-label="Configurações da página"><img class="arte" src="assets/jogo/opcoes.png" alt=""></summary><div class="menu-pagina">
+            <button id="btnThemeToggle" class="btn btn-ghost btn-sm theme-btn" type="button" title="Alternar entre os temas claro e escuro">
+          <span id="themeIcon">&#9790;</span>
+          <span id="themeLabel">Escuro</span>
+        </button>
+          </div></details>
+          <span class="selo-local" title="O editor lê e altera os arquivos na memória do seu navegador."><img class="arte" src="assets/jogo/cadeado.png" alt=""> Edição local no navegador</span>
+          <div id="integrityBadge" class="integrity-pill status-idle" title="Verificação CRC-32"><span class="dot"></span><span id="integrityText">SEM ARQUIVO</span></div>
+          <h1 id="studioHeading">Garagem de Bayview</h1>
+        </div>
+      </div>
+      <section class="carrossel" aria-label="Abrir um save">
+        <button type="button" class="seta" data-seta="-1" aria-label="Opção anterior"><img class="arte volta" src="assets/jogo/seta.png" alt=""></button>
+        <button id="btnLoadDemo" class="opcao" type="button" hidden title="Abrir um save do início da carreira para experimentar o editor"><img class="arte" src="assets/jogo/demo.png" alt=""><span>Testar demonstração</span></button>
+        <div class="topbar-load">
+          <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Abrir arquivo de save">
+            <input type="file" id="fileInput" hidden />
+            <input type="file" id="garageDatInput" accept=".dat,GARAGE.DAT" multiple hidden />
+            <div class="drop-zone-content">
+              <img class="arte drop-art" src="assets/jogo/carregar.png" alt="">
+              <div class="drop-labels">
+                <strong id="loadedFileName">Arraste seu save (PC, PS2, GameCube ou Xbox), um ZIP ou GARAGE.DAT</strong>
+                <small id="fileStatusSub">Ou clique para selecionar o arquivo</small>
+              </div>
+            </div>
+          </div>
+          <select id="zipProfileSelect" class="select-zip is-reserved hidden" title="Alternar entre os perfis do arquivo ZIP" aria-label="Perfil ativo no ZIP"></select>
+        </div>
+        <button id="btnGuia" class="opcao" type="button"><img class="arte" src="assets/jogo/ajuda.png" alt=""><span>Como usar o editor</span></button>
+        <button type="button" class="seta" data-seta="1" aria-label="Próxima opção"><img class="arte" src="assets/jogo/seta.png" alt=""></button>
+      </section>
+      <p id="garageLead">Abra sua carreira para escolher carros, ajustar a preparação e editar seu perfil.</p>
+      <div class="barra-abas">
+        <button type="button" class="seta" data-seta="-1" aria-label="Aba anterior"><img class="arte volta" src="assets/jogo/seta.png" alt=""></button>
+        <nav class="studio-nav" aria-label="Seções do editor">
+          <button type="button" data-view="garage" aria-current="page" aria-controls="panelGarage">Garagem</button>
+          <button type="button" data-view="profile" aria-controls="panelProfile">Perfil e saldo</button>
+          <button type="button" data-view="unlocks" aria-controls="panelUnlocks">Desbloqueios</button>
+          <button type="button" data-view="map" aria-controls="panelMap">Mapa</button>
+        </nav>
+        <button type="button" class="seta" data-seta="1" aria-label="Próxima aba"><img class="arte" src="assets/jogo/seta.png" alt=""></button>
+      </div>
+    </header>
+
+    
+    <main id="dashboardMain" class="dashboard-grid is-disabled" aria-label="Área de edição do save do NFSU2">
+      
+      
+      <section class="panel-col" id="panelMap" aria-label="Mapa de Bayview" hidden></section>
+
+      <section class="panel-col col-left" id="panelProfile" hidden>
+        
+        
+        <div class="card">
+          <div class="card-header">
+            <div class="header-title-row">
+              <h2>Perfil e saldo</h2>
+            </div>
+            <button type="button" class="help-tip" data-tooltip="Altere o nome do perfil (até 7 caracteres ASCII) e o saldo da carreira. Suas corridas ativas são preservadas." aria-label="Ajuda: Altere o nome do perfil (até 7 caracteres ASCII) e o saldo da carreira. Suas corridas ativas são preservadas.">?</button>
+          </div>
+          <div class="card-body">
+            
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="inputProfileName">Nome do perfil (até 7 caracteres)</label>
+                <span id="nameCharCount" class="char-counter">0 / 7</span>
+              </div>
+              <div class="input-row">
+                <input
+                  type="text"
+                  id="inputProfileName"
+                  maxlength="7"
+                  placeholder="JOGADOR"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button id="btnApplyName" class="btn btn-secondary" type="button">Aplicar</button>
+              </div>
+              <div id="renameNotice" class="notice-banner hidden">
+                Coloque o arquivo baixado na pasta: <strong id="renameFolderTarget">JOGADOR</strong>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="inputMoney">Saldo da carreira ($)</label>
+                <span id="formattedMoneyPreview" class="money-preview">$0</span>
+              </div>
+              <div class="input-row">
+                <input
+                  type="number"
+                  id="inputMoney"
+                  min="0"
+                  max="999999999"
+                  step="1000"
+                  placeholder="0"
+                />
+                <button id="btnApplyMoney" class="btn btn-secondary" type="button">Definir</button>
+              </div>
+              <div class="quick-btn-grid">
+                <button type="button" class="btn btn-chip" data-money-add="10000">+$10 mil</button>
+                <button type="button" class="btn btn-chip" data-money-add="100000">+$100 mil</button>
+                <button type="button" class="btn btn-chip" data-money-add="1000000">+$1 mi</button>
+                <button type="button" class="btn btn-chip btn-accent-subtle" data-money-set="99999999">Saldo máximo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="card flex-fill">
+          <div class="card-header">
+            <div class="header-title-row">
+              <h2>Resumo da carreira</h2>
+              <span id="stageReadOnlyBadge" class="mode-pill pill-sandbox">ETAPA 1</span>
+            </div>
+            <button type="button" class="help-tip" data-tooltip="O progresso corresponde à proporção de vitórias nos 224 eventos principais, como nas estatísticas do jogo. O painel também mostra os carros na garagem, os modelos liberados na concessionária e as lojas descobertas." aria-label="Ajuda: O progresso corresponde à proporção de vitórias nos 224 eventos principais, como nas estatísticas do jogo. O painel também mostra os carros na garagem, os modelos liberados na concessionária e as lojas descobertas.">?</button>
+          </div>
+          <div class="card-body overview-body">
+            <div class="stats-overview-grid">
+              <div class="stat-box">
+                <span class="stat-title">Progresso</span>
+                <strong id="statCompletionPct" class="stat-val">—</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-title">Carros na garagem</span>
+                <strong id="statGarageCars" class="stat-val">0 / 5</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-title">Carros na concessionária</span>
+                <strong id="statCarLot" class="stat-val">—</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-title">Lojas descobertas</span>
+                <strong id="statShopsFound" class="stat-val">—</strong>
+              </div>
+            </div>
+
+            <div class="stage-summary-box">
+              <div class="stage-summary-row">
+                <span>Etapa atual</span>
+                <strong id="statStageName">—</strong>
+              </div>
+              <div class="stage-summary-row">
+                <span>Etapas concluídas</span>
+                <strong id="statStagesDone">—</strong>
+              </div>
+              <div class="stage-summary-row">
+                <span>Vitórias em eventos principais</span>
+                <strong id="statEventsCount">—</strong>
+              </div>
+              <div class="stage-summary-row">
+                <span>Objetivos de foto</span>
+                <strong id="statPhotos">—</strong>
+              </div>
+              <div class="stage-summary-row">
+                <span>Vagas de patrocínio liberadas</span>
+                <strong id="statUnlockedSlots">1 / 5</strong>
+              </div>
+            </div>
+
+            <details class="stage-progress" id="stageProgressDetails">
+              <summary>Progresso por etapa</summary>
+              <div id="stageProgressList" class="stage-progress-list"></div>
+            </details>
+          </div>
+        </div>
+
+      </section>
+
+      
+      <section class="panel-col col-center" id="panelGarage">
+        <div class="card full-height">
+          <div class="card-header garage-header">
+            <div class="header-title-row">
+              <div>
+                <h2 id="garageHeaderTitle">Garagem da carreira (vagas 1–5)</h2>
+                <span class="subtitle-inline">Escolha uma vaga para trocar o carro ou ajustar a preparação.</span>
+              </div>
+            </div>
+            <div class="garage-global-actions">
+              <div class="garage-mode-tabs" role="tablist" aria-label="Vagas da garagem">
+                <button id="tabMainGarage" class="g-tab active" type="button" title="Cinco vagas da garagem no arquivo principal da carreira">
+                  Vagas 1–5
+                </button>
+                <button id="tabExtGarage" class="g-tab" type="button" title="Adicionar o GARAGE.DAT do perfil (vagas 6–10 do nfsu2.xyz)">
+                  GARAGE.DAT (6–10)
+                </button>
+                <button id="tabExt2Garage" class="g-tab hidden" type="button" title="Editar GARAGE2.DAT (vagas 11–20 do nfsu2.xyz)">
+                  GARAGE2.DAT (11–20)
+                </button>
+              </div>
+              <span id="diffBytesBadge" class="diff-pill">Sem alterações</span>
+              <button id="btnUnlockAllSlots" class="btn btn-secondary btn-sm" type="button" title="Libera as cinco vagas da garagem da carreira em qualquer save">
+                Liberar as 5 vagas
+              </button>
+              <button type="button" class="help-tip" data-tooltip="Gerencie as cinco vagas da carreira e as vagas extras dos arquivos GARAGE.DAT e GARAGE2.DAT. Você pode instalar nove peças únicas do Outrun por carro, aplicar preparação de nível 3, ajustar as curvas da ECU e do turbo ou escolher entre mais de 40 carros predefinidos." aria-label="Ajuda: Gerencie as cinco vagas da carreira e as vagas extras dos arquivos GARAGE.DAT e GARAGE2.DAT. Você pode instalar nove peças únicas do Outrun por carro, aplicar preparação de nível 3, ajustar as curvas da ECU e do turbo ou escolher entre mais de 40 carros predefinidos.">?</button>
+            </div>
+          </div>
+
+          
+          <div id="garageSlotsContainer" class="garage-slots-list"></div>
+
+          
+          <input type="file" id="jsonPatchInput" accept=".json" hidden />
+        </div>
+      </section>
+
+      
+      <section class="panel-col col-right" id="panelUnlocks" hidden>
+        
+        
+        <div class="card">
+          <div class="card-header">
+            <div class="header-title-row">
+              <h2>Desbloqueios da carreira</h2>
+              <span class="mode-pill pill-safe">PRESERVA AS CORRIDAS</span>
+            </div>
+            <button type="button" class="help-tip" data-tooltip="Libere peças de carroceria, acessórios e itens visuais de cada carro, marque peças de desempenho como adquiridas e revele as lojas disponíveis na etapa atual. Suas corridas e sua etapa são preservadas." aria-label="Ajuda: Libere peças de carroceria, acessórios e itens visuais de cada carro, marque peças de desempenho como adquiridas e revele as lojas disponíveis na etapa atual. Suas corridas e sua etapa são preservadas.">?</button>
+          </div>
+          <div class="card-body">
+            <p class="panel-intro">
+              Escolha o que liberar na etapa atual da carreira.
+            </p>
+            <div class="unlock-grid">
+              <button type="button" class="btn btn-unlock-cat" data-unlock-cat="UNLOCK_GRAPHICS" title="Libera vinis, adesivos e pintura para todos os carros da garagem. Os kits de carroceria, as rodas e o progresso da carreira são preservados.">
+                <span class="cat-name">Vinis e adesivos</span>
+                <span class="cat-sub">Itens visuais</span>
+              </button>
+              <button type="button" class="btn btn-unlock-cat" data-unlock-cat="UNLOCK_BODY" title="Libera kits de carroceria, aerofólios, capôs, rodas e outras peças para todos os carros da garagem.">
+                <span class="cat-name">Carroceria</span>
+                <span class="cat-sub">Kits, aerofólios, capôs e rodas</span>
+              </button>
+              <button type="button" class="btn btn-unlock-cat" data-unlock-cat="UNLOCK_SPECIALITIES" title="Libera neon, portas, som, suspensão hidráulica e outros acessórios para todos os carros da garagem.">
+                <span class="cat-name">Acessórios</span>
+                <span class="cat-sub">Neon, portas e som</span>
+              </button>
+              <button type="button" class="btn btn-unlock-cat" data-unlock-cat="SHOP_PARTS_ALL">
+                <span class="cat-name">Adquirir peças de desempenho</span>
+                <span class="cat-sub">Todas as vagas da garagem</span>
+              </button>
+              <button type="button" class="btn btn-unlock-cat unlock-wide" data-unlock-cat="HIDDEN_SHOPS" title="Marca como descobertas as lojas disponíveis na sua etapa, como ao passar por elas no jogo. As lojas das etapas seguintes continuam ocultas.">
+                <span class="cat-name">Revelar lojas</span>
+                <span class="cat-sub">Lojas da etapa atual</span>
+              </button>
+              <button type="button" class="btn btn-unlock-cat hidden" data-unlock-cat="CAR_LOT_ALL" hidden title="Recurso removido. Os carros da concessionária são liberados com vitórias nos eventos da carreira.">
+                <span class="cat-name">Concessionárias</span>
+                <span class="cat-sub">Removido</span>
+              </button>
+            </div>
+
+            <button id="btnUnlockAllParts" class="btn btn-amber-outline btn-block mt-md hidden" type="button" hidden>
+              Aplicar todos os desbloqueios da carreira
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="card flex-fill">
+          <div class="card-header">
+            <div class="header-title-row">
+              <h2>Carreira 100%</h2>
+              <span class="mode-pill pill-sandbox">ETAPA 6</span>
+            </div>
+            <button type="button" class="help-tip" data-tooltip="Importa o progresso de um save completo, conclui todas as etapas e eventos, libera as cinco vagas e as peças e eleva o saldo a pelo menos $777.777. Seu nome, seus carros e seus ajustes são preservados." aria-label="Ajuda: Importa o progresso de um save completo, conclui todas as etapas e eventos, libera as cinco vagas e as peças e eleva o saldo a pelo menos $777.777. Seu nome, seus carros e seus ajustes são preservados.">?</button>
+          </div>
+          <div class="card-body sandbox-body">
+            <div class="sandbox-feature-list">
+              <p class="panel-intro">
+                Marque a carreira como <strong>100% concluída (etapa 6)</strong> e mantenha o nome do perfil e seus carros.
+              </p>
+              <ul class="feature-bullets">
+                <li>Libera as <strong>5 vagas de patrocínio</strong> na garagem da carreira</li>
+                <li>Conclui todas as etapas e eventos com os dados de um save completo</li>
+                <li>Libera carroceria, acessórios e itens visuais de cada carro</li>
+                <li>Eleva o saldo para pelo menos <strong>$777.777</strong> (preserva saldos maiores)</li>
+              </ul>
+              <div class="sandbox-note">
+                As corridas da história passam a constar como concluídas e desaparecem do mapa. As vitórias liberam os carros da concessionária. Seus carros, ajustes, SMS e configurações são preservados.
+              </div>
+            </div>
+
+            <button id="btnMasterUnlock100" class="btn btn-primary btn-block btn-lg" type="button">
+              Concluir 100% da carreira
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    
+    <div class="studio-header-actions"><button id="btnUndo" class="btn btn-ghost btn-sm" type="button" disabled title="Desfazer a última alteração (Ctrl + Z)" aria-label="Desfazer a última alteração">
+          Desfazer
+        </button><div class="baixar-grupo"><button id="btnDownloadSave" class="btn btn-primary btn-sm btn-download" type="button" disabled>
+          Baixar save
+        </button>
+        <details class="file-options"><summary title="Formato e opções do save" aria-label="Formato e opções do save"></summary><div class="options-menu">
+          <div class="path-helper">
+          <div class="path-box" title="Pasta padrão dos saves no Windows">
+            <span class="path-label">PASTA DOS SAVES</span>
+            <code id="winSavePath">%LOCALAPPDATA%\NFS Underground 2</code>
+          </div>
+          <button id="btnCopyPath" class="btn btn-secondary btn-sm" type="button" title="Copiar o caminho para abrir no Windows com Win + R">
+            Copiar caminho
+          </button>
+        </div>
+
+        <label class="backup-toggle" title="Baixar também uma cópia .bak do arquivo original. Por padrão, o editor mantém o original no seu computador e baixa apenas a versão editada.">
+          <input type="checkbox" id="chkAutoBackup" />
+          <span>Gerar <code>.bak</code></span>
+        </label><button id="btnResetSave" class="btn btn-ghost btn-sm" type="button" disabled>
+          Restaurar original
+        </button><button id="btnDownloadGarageDat" class="btn btn-secondary btn-sm btn-download is-reserved hidden" type="button" title="Baixar o GARAGE.DAT editado">
+          Baixar GARAGE.DAT
+        </button><button id="btnLoadStarter" class="btn btn-amber-outline btn-sm hidden" type="button" hidden title="Recurso removido na versão 3.0. Use a demonstração e os desbloqueios de carreira.">
+          Perfil inicial
+        </button>
+        </div></details></div>
+      </div>
+    <footer class="app-footer">
+      <nav class="hud-links" aria-label="Links do editor">
+        <a href="https://nfs.fandom.com/wiki/Need_for_Speed:_Underground_2/Cars" class="seo-faq-link" target="_blank" rel="noopener">Imagens dos carros</a>
+        <a href="guides/" class="pill-guides" target="_blank" rel="noopener">Guias</a>
+        <a href="https://divon.eu/" target="_blank" rel="noopener" class="footer-divon" title="Outros projetos de divon">divon.eu</a>
+        <a href="#helpSummary" class="seo-faq-link">Guia rápido e dúvidas</a>
+      </nav>
+      <p class="creditos"><strong>Projeto independente de fãs.</strong> Remake melhorado por <strong>Ericles Gamer</strong> em cima do projeto original de <a href="https://github.com/Starladdey/nfsu2-save-editor" target="_blank" rel="noopener" class="link-amber">Starladdey</a>. Ferramenta comunitária sem fins comerciais e sem vínculo com a Electronic Arts Inc. (EA).</p>
+    </footer>
+
+    
+    
+    <dialog id="downloadSummaryDialog" class="summary-dialog" aria-labelledby="downloadSummaryTitle">
+      <form method="dialog" class="summary-form">
+        <h2 id="downloadSummaryTitle">Revisar download</h2>
+        <p class="summary-sub">Alterações em relação ao arquivo original:</p>
+        <ul id="downloadSummaryList" class="summary-list"></ul>
+        <p class="summary-sub">Arquivos:</p>
+        <ul id="downloadSummaryFiles" class="summary-files"></ul>
+        <div class="summary-actions">
+          <button type="submit" value="cancel" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" value="ok" id="btnConfirmDownload" class="btn btn-primary">Baixar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <details id="about" class="seo-section" aria-labelledby="aboutTitle">
+    <summary id="helpSummary">Como usar o editor</summary>
+    <div class="seo-intro">
+      <h2 id="aboutTitle">Como editar seu save</h2>
+      <p class="seo-lead">Clique na área de arquivo no topo da página ou arraste seu save até ela. Faça as alterações, escolha <strong>Baixar save</strong> e confira o resumo antes de baixar.</p>
+    </div>
+    <h2 id="faq" class="faq-title">Guia rápido e dúvidas</h2>
+    <div class="faq-grid">
+      <article class="faq-col"><h3>Onde fica meu perfil no Windows?</h3><p>Pressione <strong>Win + R</strong>, cole <code>%LOCALAPPDATA%\NFS Underground 2</code> e abra a pasta do seu perfil. Carregue o arquivo sem extensão que tem o nome do jogador. Guarde uma cópia do original antes de substituí-lo pelo arquivo baixado.</p></article>
+      <article class="faq-col"><h3>Como abro um save da versão web?</h3><p>Exporte o ZIP do jogo e abra o arquivo inteiro no editor. O GARAGE.DAT do nfsu2.xyz acrescenta as vagas 6–10. O GARAGE2.DAT contém as vagas 11–20. Depois da edição, baixe o ZIP e importe-o no jogo pela opção <strong>Restore</strong>.</p></article>
+      <article class="faq-col"><h3>Como altero meu dinheiro?</h3><p>Em <strong>Perfil e saldo</strong>, digite o valor desejado e clique em <strong>Definir</strong>. O botão <strong>Saldo máximo</strong> define o saldo como $99.999.999.</p></article>
+      <article class="faq-col"><h3>Como uso o 350Z da Rachel ou o GTO do Caleb?</h3><p>Na vaga desejada, abra o catálogo, pesquise o modelo e confirme a escolha. Se já houver um carro naquela vaga, a predefinição o substituirá.</p></article>
+      <article class="faq-col"><h3>O que muda ao concluir 100% da carreira?</h3><p>As corridas da história passam a constar como vencidas, todas as etapas são concluídas e o saldo passa a ser de pelo menos $777.777. Para liberar apenas peças ou lojas e continuar disputando as corridas, use <strong>Desbloqueios da carreira</strong>.</p></article>
+      <article class="faq-col"><h3>Como instalo as peças únicas do Outrun?</h3><p>Selecione as peças no painel da vaga do carro. Cada veículo guarda sua própria configuração de peças únicas e de kits de carroceria larga.</p></article>
+      <article class="faq-col"><h3>Como libero as vagas da garagem?</h3><p>Clique em <strong>Liberar as 5 vagas</strong>. O desbloqueio funciona desde a primeira etapa e preserva as corridas ativas.</p></article>
+      <article class="faq-col"><h3>Para que servem os ajustes do dinamômetro?</h3><p>Escolha uma curva de potência máxima, aceleração para arrancada ou torque em média rotação para drift. O editor ajusta a ECU e o turbo para os cinco tipos de prova e preserva as relações de marcha. Em <strong>Ajustes da vaga</strong> você vê a curva atual no gráfico e pode regular cada ponto em <strong>Ajuste manual</strong>.</p></article>
+      <article class="faq-col"><h3>O que faz o nível 3 de desempenho?</h3><p>O nível extremo instala os pacotes de desempenho compatíveis, marca as peças como adquiridas nas lojas e preserva os para-choques e aerofólios instalados.</p></article>
+      <article class="faq-col"><h3>Como transfiro a preparação para outro save?</h3><p>Exporte o arquivo .json na vaga do carro preparado. Abra o outro save, escolha a vaga de destino e importe o .json para aplicar o kit, a pintura, os vinis e os ajustes.</p></article>
+      <article class="faq-col"><h3>Quais códigos posso digitar na tela inicial do PC?</h3><p>Na tela “Press Enter”, <code>regmebaby</code> concede $20.000 iniciais e <code>ordermebaby</code> concede $1.000 e libera o Skyline e o RX-8 na corrida rápida. <code>opendoors</code> libera áreas da cidade, <code>gimmevisual1</code> e <code>gimmevisual2</code> liberam itens visuais, e <code>needperformance1</code> e <code>needperformance2</code> liberam níveis de desempenho.</p></article>
+      <article class="faq-col"><h3>Como o editor verifica a integridade?</h3><p>O editor verifica as três somas CRC-32 ao abrir o arquivo e avisa se houver divergência. Ao baixar o save editado, as três somas são recalculadas.</p></article>
+    </div>
+  </details>
+  <script src="js/app.bundle.min.js"></script>
+<script src="js/mapa-lugares.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/inicio.js"></script>
+<script src="js/plataformas.js"></script>
+  <script src="js/car-photos.js"></script>
+  <script src="js/car-picker.js"></script>
+  <script src="js/studio.js"></script>
+  <script>
+  if ('serviceWorker' in navigator && !window.__TAURI__) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+  </script>
+  <script src="js/nfsu.js" defer></script>
+  <script src="js/dinamometro.js" defer></script>
+  <script src="js/arrastar.js" defer></script>
+  <script src="js/sons.js" defer></script>
+  <script src="js/videos.js" defer></script>
+</body>
+</html>

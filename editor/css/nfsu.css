@@ -1,0 +1,405 @@
+/* Visual de menu do Underground 2 (desenho "stitch"). Carregado por último. */
+:root, :root[data-theme="dark"] {
+  --bg-main:#080A0D; --bg-panel:#12151B; --bg-card-inner:#1A1E26; --bg-input:#0B0D11; --bg-hover:#252A34; --bg-tooltip:#080A0D;
+  --border-subtle:rgba(139,147,161,.28); --border-strong:rgba(139,147,161,.55); --border-focus:#C5E884;
+  --text-primary:#ECEFF4; --text-secondary:#C2C9D6; --text-muted:#8B93A1;
+  --accent-amber:#C5E884; --accent-amber-hover:#D5F29B; --accent-amber-dim:rgba(197,232,132,.13);
+  --accent-amber-dim-hover:rgba(197,232,132,.24); --accent-amber-border:rgba(197,232,132,.45);
+  --azul:#8AD4F5; --sobre-destaque:#1A2408;
+  --status-inuse-bg:#1A1E26; --status-inuse-text:#7CE38B; --status-inuse-border:rgba(124,227,139,.7);
+  --status-empty-bg:#1A1E26; --status-empty-text:#C2C9D6; --status-empty-border:#5A6270;
+  --status-locked-bg:#1A1E26; --status-locked-text:#FFB4AB; --status-locked-border:rgba(255,180,171,.55);
+  --vidro:rgba(8,10,13,.85); --prata:rgba(194,201,214,.3); --veu:linear-gradient(rgba(8,10,13,.62),rgba(8,10,13,.52) 45%,rgba(8,10,13,.78));
+  --radius-lg:12px; --radius-md:8px; --radius-sm:4px;
+  --font-sans:"Ubuntu",system-ui,sans-serif; --font-titulo:"Space Grotesk",system-ui,sans-serif;
+}
+:root[data-theme="light"] {
+  --bg-main:#F9F9FF; --bg-panel:#FFFFFF; --bg-card-inner:#F0F3FF; --bg-input:#FFFFFF; --bg-hover:#E3E8F7;
+  --border-subtle:#DDE2F1; --border-strong:#B9C0D0;
+  --text-primary:#161C26; --text-secondary:#3F4756; --text-muted:#697284;
+  --accent-amber:#885200; --accent-amber-hover:#A06100; --accent-amber-dim:rgba(136,82,0,.1);
+  --accent-amber-dim-hover:rgba(136,82,0,.18); --accent-amber-border:rgba(136,82,0,.4); --border-focus:#885200;
+  --azul:#006875; --sobre-destaque:#FFFFFF;
+  --status-inuse-bg:#E9F7E9; --status-inuse-text:#006E04; --status-inuse-border:#31CF2B;
+  --status-empty-bg:#F0F3FF; --status-empty-text:#3F4756; --status-empty-border:#B9C0D0;
+  --status-locked-bg:#FFDAD6; --status-locked-text:#93000A; --status-locked-border:#F2B8B5;
+  --vidro:rgba(255,255,255,.9); --prata:rgba(139,147,161,.25); --veu:linear-gradient(rgba(249,249,255,.6),rgba(249,249,255,.45),rgba(249,249,255,.85));
+}
+
+html, body { background:var(--bg-main); color:var(--text-primary); font-family:var(--font-sans); }
+.cenario { position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:var(--veu), url('../assets/fundo-cidade.jpg') center 25%/cover no-repeat; }
+.app-shell { position:relative; z-index:1; width:100%; max-width:1208px; min-height:100vh; height:auto; margin:0 auto;
+  display:flex; flex-direction:column; gap:16px; padding:24px 24px 16px; background:none; overflow:visible; }
+h1, h2, h3, .btn, .opcao, .studio-nav button, .cp-apply, .cp-launch, .slot-car-name { font-family:var(--font-titulo); }
+.app-shell h2, .cp-header h2 { font-style:italic; color:var(--accent-amber); }
+:is(.app-shell, #about, .cp-dialog) :focus-visible { outline:2px solid var(--accent-amber); outline-offset:2px; }
+
+/* Painel superior */
+.hud { display:flex; flex-direction:column; gap:14px; padding:16px 24px; background:var(--vidro); border:1px solid var(--border-strong); border-radius:12px; }
+.hud-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+.studio-wordmark { display:flex; flex-direction:column; align-items:flex-start; gap:0; line-height:1.15; }
+.studio-wordmark span.marca-sup { font:italic 700 11px/16px var(--font-titulo); letter-spacing:.2em; text-transform:uppercase; color:var(--azul); }
+.studio-wordmark b { font:italic 700 24px/32px var(--font-titulo); text-transform:uppercase; letter-spacing:-.5px; }
+.studio-wordmark b em { color:var(--azul); font-size:32px; }
+.studio-wordmark span.marca-sub { font-size:12px; color:var(--text-secondary); }
+.hud-titulo { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:12px; }
+.hud h1 { font:italic 700 32px/38px var(--font-titulo); color:var(--accent-amber); text-align:right; overflow-wrap:anywhere; }
+.selo-local { font:700 11px/16px var(--font-titulo); color:var(--status-inuse-text); background:var(--status-inuse-bg); border:1px solid var(--status-inuse-border); border-radius:999px; padding:3px 10px; }
+.integrity-pill.status-idle { display:none; }
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .selo-local { display:none; }
+
+/* Carrossel prateado e abas */
+.carrossel, .barra-abas { display:grid; align-items:stretch; gap:10px; padding:8px 16px; background:var(--prata); border:1px solid var(--border-strong); border-radius:8px; }
+.carrossel { grid-template-columns:auto 1.6fr 1fr auto; }
+#btnLoadDemo { display:none !important; }
+.barra-abas { grid-template-columns:auto 1fr auto; }
+.seta { align-self:center; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:18px; color:var(--text-primary); background:var(--vidro); border:1px solid var(--text-primary); }
+.seta:hover { color:var(--accent-amber); border-color:var(--accent-amber); }
+.opcao, .studio-nav button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer;
+  padding:8px 12px; border:1px solid transparent; border-radius:8px; background:none; color:var(--text-primary); font:italic 700 12px/16px var(--font-titulo); }
+.opcao svg { width:80px; height:44px; }
+.opcao:hover, .studio-nav button:hover { background:var(--vidro); }
+.carrossel .topbar-load { grid-column:auto; grid-row:auto; display:flex; flex-direction:column; align-items:stretch; gap:6px; min-width:0; }
+.carrossel .select-zip { position:static; transform:none; width:100%; max-width:none; }
+.carrossel .drop-zone { flex:1; display:flex; align-items:center; justify-content:center; cursor:pointer; width:100%; min-height:0; padding:10px 14px !important;
+  background:var(--vidro); border:1px solid var(--border-strong); border-radius:8px; text-align:center; color:var(--text-primary); }
+.carrossel .drop-zone:hover, .carrossel .drop-zone.drag-over, .carrossel .drop-zone.dragover { border-color:var(--accent-amber); }
+.carrossel .drop-zone-content { display:flex; flex-direction:column; align-items:center; gap:4px; max-width:100%; }
+.drop-art { width:96px; height:48px; }
+:root[data-theme="light"] :is(.drop-art, .opcao svg) { filter:invert(.75); }
+.carrossel .drop-labels strong { display:block; font:italic 700 15px/20px var(--font-titulo); color:var(--accent-amber); white-space:normal; }
+.carrossel .drop-labels small { display:block; font-size:12px; color:var(--text-secondary); white-space:normal; }
+.carrossel .select-zip.is-reserved.hidden { display:none !important; }
+#garageLead { margin:0; text-align:center; font-size:13px; color:var(--text-secondary); }
+.barra-abas .studio-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:0; border:0; }
+.studio-nav svg { width:64px; height:36px; color:var(--text-primary); }
+.studio-nav button[aria-current] { background:var(--vidro); border-color:var(--border-strong); color:var(--accent-amber); }
+
+/* Antes de abrir um save não há abas; depois, o arquivo vira uma faixa de informações */
+.app-shell:has(.dashboard-grid.is-disabled) .barra-abas { display:none; }
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .carrossel { display:block; padding:0; background:none; border:0; }
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .carrossel > :not(.topbar-load),
+.app-shell:has(.dashboard-grid:not(.is-disabled)) :is(.drop-art, #garageLead) { display:none; }
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .drop-zone { background:var(--bg-card-inner); padding:6px 16px !important; text-align:left; justify-content:flex-start; }
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .drop-zone-content { flex-direction:row; flex-wrap:wrap; }
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .drop-labels { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .drop-labels strong { font-size:12px; }
+
+/* Área de edição */
+.dashboard-grid:not(.is-disabled) { width:100%; }
+#panelGarage > .card { background:none; border:0; box-shadow:none; }
+.garage-header { padding:16px 24px; margin-bottom:16px; background:var(--vidro); border:1px solid var(--border-strong); border-radius:12px; }
+.garage-header h2 { font-size:22px; line-height:28px; }
+.garage-section { gap:16px; }
+.garage-section > :not(.slot-card) { padding:4px 10px; background:var(--vidro); border-radius:4px; justify-self:start; }
+.garage-slots-list { gap:16px; }
+.slot-card, .slot-card.status-in_use, .slot-card.status-empty, .slot-card.status-locked, .dashboard-grid .card:not(#panelGarage > .card) {
+  background:var(--vidro); border:1px solid var(--border-strong); border-radius:12px; }
+#panelGarage > .card { border:0; }
+.slot-card { align-self:stretch; padding:16px; }
+.slot-num { color:var(--azul); }
+.cp-slot-photo { width:96px; border-radius:4px; }
+.dashboard-grid .card-header:not(.garage-header) { background:none; }
+
+/* Botões em pílula com contorno duplo */
+.btn, .cp-launch, .cp-apply, .u-pill, .g-tab, .hud-links a {
+  border-radius:999px; font-style:italic; font-weight:700; transition:100ms ease-out; }
+.app-shell .btn, .cp-launch, .hud-links a, .file-options summary {
+  background:var(--bg-input); color:var(--text-primary); border:1px solid var(--border-strong); box-shadow:inset 0 0 0 2px var(--bg-main); }
+.app-shell .btn:hover:not(:disabled), .cp-launch:hover, .hud-links a:hover, .file-options summary:hover { color:var(--accent-amber); border-color:var(--accent-amber); }
+.app-shell .btn-primary, .app-shell #btnDownloadSave, .cp-apply { background:var(--accent-amber); color:var(--sobre-destaque); border:1px solid var(--accent-amber); }
+.app-shell .btn-primary:hover:not(:disabled), .app-shell #btnDownloadSave:hover:not(:disabled) { color:var(--sobre-destaque); filter:brightness(1.1); }
+.app-shell .btn:disabled, .app-shell #btnDownloadSave:disabled { background:var(--bg-card-inner); color:var(--text-muted); border-color:var(--border-subtle); cursor:not-allowed; }
+.app-shell .btn-unlock-cat { border-radius:12px; }
+.g-tab.active { background:var(--accent-amber); color:var(--sobre-destaque); }
+.help-tip { color:var(--text-primary); }
+
+/* Barra de ações e rodapé */
+.studio-header-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px; margin-top:auto; padding:6px; }
+.app-shell:has(.dashboard-grid:not(.is-disabled)) .studio-header-actions { position:sticky; bottom:8px; z-index:25; align-self:center; padding:10px 18px; background:var(--vidro); border:1px solid var(--border-strong); border-radius:999px; }
+.studio-header-actions .btn, .file-options summary { min-height:36px; padding:6px 24px; }
+.file-options summary { display:flex; align-items:center; border-radius:999px; font:italic 700 13px var(--font-titulo); cursor:pointer; }
+.options-menu { top:auto; bottom:calc(100% + 10px); right:50%; transform:translateX(50%); background:var(--bg-panel); border:1px solid var(--border-strong); border-radius:8px; }
+.theme-btn { justify-content:center; }
+.studio-header-actions #btnDownloadSave { order:0; }
+.app-footer { display:flex; flex-direction:column; align-items:center; gap:12px; margin:0; padding:0; height:auto; background:none; border:0; }
+.hud-links { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+.hud-links a { padding:5px 20px; font:italic 700 12px/18px var(--font-titulo); text-decoration:none; }
+.hud-links .footer-divon { color:var(--azul); }
+.creditos { margin:0; padding:4px 16px; text-align:center; font-size:12px; color:var(--text-secondary); background:var(--vidro); border-radius:4px; }
+.creditos a { color:var(--accent-amber); }
+
+/* Janelas, avisos e ajuda */
+.summary-dialog, .cp-dialog { background:var(--bg-panel); border:1px solid var(--border-strong); border-radius:16px; color:var(--text-primary); }
+.summary-dialog::backdrop, .cp-dialog::backdrop { background:rgba(8,10,13,.82); }
+.cp-slot-label { color:var(--azul); text-transform:uppercase; }
+.cp-tools { margin:0 1.45rem; padding:14px; background:var(--prata); border:1px solid var(--border-strong); border-radius:12px; }
+.cp-option { background:var(--bg-card-inner); border-radius:12px; padding:6px; }
+.cp-image { border-radius:4px; }
+.cp-caption small { color:var(--azul); text-transform:uppercase; }
+.cp-selection strong { color:var(--accent-amber); font-style:italic; }
+.cp-results-line a { color:var(--azul); }
+.toast-container { bottom:80px; }
+#about { position:relative; z-index:1; width:min(1160px,100% - 48px); margin:0 auto 24px; background:var(--vidro); border:1px solid var(--border-strong); border-radius:12px; }
+#about h2 { color:var(--accent-amber); font-style:italic; }
+
+@media (max-width:760px) {
+  .app-shell { padding:12px 12px; }
+  .hud { padding:12px; }
+  .hud h1 { font-size:24px; line-height:30px; text-align:left; }
+  .hud-titulo { justify-content:flex-start; }
+  .carrossel { grid-template-columns:1fr; padding:8px; }
+  .carrossel > .seta { display:none; }
+  .carrossel .topbar-load { order:-1; }
+  .opcao { flex-direction:row; }
+  .opcao svg { width:52px; height:30px; }
+  .barra-abas { grid-template-columns:auto 1fr auto; padding:6px; gap:4px; }
+  .barra-abas .studio-nav { gap:2px; }
+  .studio-nav button { padding:6px 2px; font-size:11px; text-align:center; }
+  .studio-nav svg { width:40px; height:24px; }
+  .seta { width:28px; height:28px; font-size:14px; }
+  .garage-header { padding:14px; }
+  .studio-header-actions { gap:8px; }
+  .app-shell:has(.dashboard-grid:not(.is-disabled)) .studio-header-actions { flex-wrap:nowrap; padding:8px; gap:6px; }
+  .studio-header-actions .btn, .file-options summary { padding:6px 12px; font-size:12px; white-space:nowrap; }
+  .options-menu { right:0; transform:none; }
+  .cp-tools { margin:0 .75rem; padding:8px; }
+  #about { width:calc(100% - 24px); }
+}
+@media (prefers-reduced-motion:reduce) { .btn, .cp-apply, .hud-links a { transition:none; } }
+
+/* Ícones originais do jogo (de mods/assets) */
+.studio-wordmark .logo { display:block; width:auto; height:74px; max-width:100%; }
+.arte { display:block; object-fit:contain; }
+.opcao .arte { width:96px; height:44px; }
+.drop-art { width:110px; height:48px; }
+.studio-nav .arte { width:72px; height:36px; }
+.selo-local { display:inline-flex; align-items:center; gap:6px; }
+.selo-local .arte { width:14px; height:14px; }
+.seta { display:grid; place-items:center; padding:0; border:0; background:none; }
+.seta .arte { width:100%; height:100%; }
+.seta .volta { transform:scaleX(-1); }
+.seta:hover { filter:brightness(1.35); }
+:root[data-theme="light"] :is(.opcao, .studio-nav, .drop-zone, .selo-local) .arte { filter:invert(.75); }
+#btnUndo::before, #btnDownloadSave::before, .file-options summary::before, .hud-links a[href*="fandom"]::before, .hud-links .pill-guides::before, .hud-links .footer-divon::before, .hud-links a[href="#helpSummary"]::before, .cp-launch::before, .adjust-slot::before, .btn-slot-unlock::before, #btnUnlockAllSlots::before, #btnMasterUnlock100::before, #btnApplyMoney::before { content:''; display:inline-block; flex:none; width:24px; height:16px; margin-right:6px; vertical-align:middle; background:center/contain no-repeat; -webkit-mask:none; mask:none; }
+#btnUndo::before { background-image:url('../assets/jogo/desfazer.png'); }
+#btnDownloadSave::before { background-image:url('../assets/jogo/salvar.png'); }
+.file-options summary::before { background-image:url('../assets/jogo/opcoes.png'); }
+.hud-links a[href*="fandom"]::before { background-image:url('../assets/jogo/carros.png'); }
+.hud-links .pill-guides::before { background-image:url('../assets/jogo/guias.png'); }
+.hud-links .footer-divon::before { background-image:url('../assets/jogo/online.png'); }
+.hud-links a[href="#helpSummary"]::before { background-image:url('../assets/jogo/ajuda.png'); }
+.cp-launch::before { background-image:url('../assets/jogo/carros.png'); }
+.adjust-slot::before { background-image:url('../assets/jogo/ajustes.png'); }
+.btn-slot-unlock::before { background-image:url('../assets/jogo/cadeado.png'); }
+#btnUnlockAllSlots::before { background-image:url('../assets/jogo/cadeado.png'); }
+#btnMasterUnlock100::before { background-image:url('../assets/jogo/destaque.png'); }
+#btnApplyMoney::before { background-image:url('../assets/jogo/compra.png'); }
+.app-shell #btnDownloadSave:not(:disabled)::before, .app-shell #btnMasterUnlock100::before { filter:brightness(0) opacity(.75); }
+.hud-links a { display:inline-flex; align-items:center; }
+[data-unlock-cat="UNLOCK_GRAPHICS"]::before, [data-unlock-cat="UNLOCK_BODY"]::before, [data-unlock-cat="UNLOCK_SPECIALITIES"]::before, [data-unlock-cat="SHOP_PARTS_ALL"]::before, [data-unlock-cat="HIDDEN_SHOPS"]::before { content:''; display:block; flex:none; width:100%; height:40px; background:center/contain no-repeat; }
+[data-unlock-cat="UNLOCK_GRAPHICS"]::before { background-image:url('../assets/jogo/vinil.png'); }
+[data-unlock-cat="UNLOCK_BODY"]::before { background-image:url('../assets/jogo/carroceria.png'); }
+[data-unlock-cat="UNLOCK_SPECIALITIES"]::before { background-image:url('../assets/jogo/neon.png'); }
+[data-unlock-cat="SHOP_PARTS_ALL"]::before { background-image:url('../assets/jogo/motor.png'); }
+[data-unlock-cat="HIDDEN_SHOPS"]::before { background-image:url('../assets/jogo/mapa.png'); }
+
+/* Vagas: foto grande em cima; logo e nome sempre na mesma linha, embaixo */
+.garage-section { align-items:stretch; }
+.slot-card { position:relative; overflow:visible; }
+.slot-card .slot-top-row { display:block; }
+.slot-card .slot-title-group { display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+.slot-card .cp-slot-photo { width:100%; aspect-ratio:16/9; border-radius:8px; }
+.slot-card:is(.status-empty, .status-locked) .slot-title-group::before { content:''; display:block; width:100%; aspect-ratio:16/9; border:1px dashed var(--border-strong); border-radius:8px; background:var(--bg-input) url('../assets/jogo/carros.png') center/30% 30% no-repeat; opacity:.6; }
+.slot-card.status-locked .slot-title-group::before { background-image:url('../assets/jogo/cadeado.png'); }
+.slot-card .slot-num, .slot-card .slot-badges-right { position:absolute; top:24px; z-index:2; white-space:nowrap; }
+.slot-card .slot-badges-right { right:24px; }
+/* "VAGA 1" vira o ícone da garagem com o número por cima (o texto continua para leitores de tela) */
+.slot-card .slot-num { left:22px; top:22px; box-sizing:border-box; width:56px; height:36px; padding:0; font-size:0; border:1px solid var(--border-strong); border-radius:8px; background:rgba(8,10,13,.85) url('../assets/jogo/vaga.png') center/46px 28px no-repeat; }
+/* Arrastar um carro para outra vaga */
+.slot-card[draggable="true"] { cursor:grab; }
+.slot-card.arrastando { opacity:.45; }
+.slot-card.soltar-aqui { outline:3px dashed var(--accent-amber); outline-offset:3px; }
+.dica-arrastar { display:block; width:100%; margin-top:2px; font-size:12px; color:var(--text-muted); }
+@media (pointer:coarse) { .dica-arrastar { display:none; } }
+.link-video { display:inline-flex; align-items:center; gap:6px; align-self:flex-start; padding:4px 12px; font:italic 700 12px/18px var(--font-titulo); color:var(--text-primary); background:var(--bg-input); border:1px solid var(--border-strong); border-radius:999px; text-decoration:none; }
+.link-video::before { content:'▶'; font-style:normal; color:#FF4B4B; }
+.link-video:hover { color:var(--accent-amber); border-color:var(--accent-amber); }
+.cp-item { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.cp-item .cp-option { flex:1; }
+.cp-item .link-video { align-self:stretch; justify-content:center; }
+.slot-card .slot-num::after { content:attr(data-numero); position:absolute; right:-8px; bottom:-8px; min-width:20px; height:20px; padding:0 4px; box-sizing:border-box; display:grid; place-items:center; font:700 12px/1 var(--font-titulo); color:#1A2408; background:#C5E884; border:2px solid #080A0D; border-radius:999px; }
+
+/* Três vagas por linha no computador, para as fotos não ficarem enormes */
+@media (min-width:1000px) { .garage-section { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.slot-card .slot-car-name { font-size:15px; line-height:20px; gap:10px; }
+.slot-card .slot-car-name .marca-carro { width:46px; height:32px; padding:4px; }
+.slot-card .slot-control-item:has(.sel-slot-inject), .slot-card .slot-controls-row > .adjust-slot { flex:1 1 130px; }
+.slot-card .slot-controls-row .cp-launch, .slot-card .slot-controls-row > .adjust-slot { justify-content:center; padding-inline:10px; font-size:12px; white-space:nowrap; }
+:has(> .slot-card.show-adjustments) > .slot-card { align-self:start; }
+.slot-card .status-badge { display:inline-block; white-space:nowrap; background:rgba(8,10,13,.85); }
+:root[data-theme="light"] .slot-card .status-badge { background:var(--bg-panel); }
+.slot-card .slot-car-name { display:flex; align-items:center; gap:12px; min-height:44px; font-size:18px; line-height:24px; white-space:normal; overflow:visible; }
+.slot-card .slot-controls-row { margin-top:auto; }
+
+/* Logo da montadora numa caixa de tamanho fixo, para alinhar todas */
+.marca-carro { flex:none; box-sizing:border-box; width:58px; height:40px; padding:5px; object-fit:contain; background:#1F242E; border:1px solid var(--border-strong); border-radius:6px; }
+
+/* Catálogo: fotos maiores, logo ao lado do nome */
+.cp-dialog { width:min(80rem, calc(100% - 2rem)); height:calc(100dvh - 2.5rem); }
+.cp-grid { grid-template-columns:repeat(auto-fill, minmax(17rem, 1fr)); gap:14px; }
+.cp-caption { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:10px; row-gap:8px; }
+.cp-caption small { grid-column:1 / -1; }
+.cp-caption strong { font-size:1rem; }
+
+/* O que já está liberado neste save */
+[data-feito] { position:relative; }
+.app-shell .btn-unlock-cat[data-feito], .app-shell #btnUnlockAllSlots[data-feito], .app-shell #btnMasterUnlock100[data-feito] { border-color:var(--status-inuse-text); box-shadow:inset 0 0 0 2px var(--status-inuse-text); }
+.btn-unlock-cat[data-feito]::after { content:'✓ Liberado'; position:absolute; top:8px; right:8px; padding:3px 10px; font:700 11px/16px var(--font-titulo); font-style:normal; color:#08210D; background:#7CE38B; border-radius:999px; }
+#btnUnlockAllSlots[data-feito]::after, #btnMasterUnlock100[data-feito]::after { content:'✓'; margin-left:8px; font-style:normal; }
+/* Tema claro: os ícones do jogo são brancos, então escurecem */
+:root[data-theme="light"] :is(#btnUndo, .file-options summary, .hud-links a, .cp-launch, .adjust-slot, .btn-slot-unlock, #btnUnlockAllSlots, #btnApplyMoney, .btn-unlock-cat)::before { filter:invert(.75); }
+:root[data-theme="light"] .app-shell :is(#btnDownloadSave:not(:disabled), #btnMasterUnlock100)::before { filter:none; }
+:root[data-theme="light"] #btnDownloadSave:disabled::before { filter:invert(.75); }
+:root[data-theme="light"] .slot-card:is(.status-empty, .status-locked) .slot-title-group::before { background-color:#8B93A1; opacity:.8; }
+
+/* A pasta dos saves volta a aparecer no menu Opções */
+.options-menu .path-box { display:flex; flex-direction:column; gap:2px; overflow-wrap:anywhere; }
+
+/* Dinamômetro */
+.slot-card:not(.status-in_use) .sel-slot-dyno { display:none; }
+.dino-selo { font-size:12px; color:var(--text-secondary); }
+.dino-selo strong { color:var(--accent-amber); }
+.slot-card:not(.show-adjustments) .dino-painel { display:none; }
+.dino-painel { display:flex; flex-direction:column; gap:8px; padding:10px; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:8px; }
+.dino-grafico svg { display:block; width:100%; height:auto; }
+.dino-grafico text { font:9px var(--font-sans); fill:var(--text-muted); }
+.dino-grafico line.grade { stroke:var(--border-subtle); }
+.dino-grafico line.fabrica { stroke:var(--text-muted); stroke-dasharray:4 4; }
+.dino-grafico polyline { fill:none; stroke-width:2; }
+.dino-grafico polyline.ecu { stroke:var(--accent-amber); }
+.dino-grafico circle.ecu { fill:var(--accent-amber); }
+.dino-grafico polyline.turbo { stroke:var(--azul); }
+.dino-grafico circle.turbo { fill:var(--azul); }
+.dino-legenda { display:flex; gap:12px; margin:0; font-size:11px; color:var(--text-secondary); }
+.dino-legenda span::before { content:''; display:inline-block; width:14px; height:3px; margin-right:5px; vertical-align:middle; background:var(--accent-amber); }
+.dino-legenda .turbo::before { background:var(--azul); }
+.dino-legenda .fabrica::before { background:var(--text-muted); }
+.dino-manual summary { cursor:pointer; font:italic 700 13px var(--font-titulo); }
+.dino-manual fieldset { margin:8px 0 0; padding:6px 8px; border:1px solid var(--border-subtle); border-radius:6px; }
+.dino-manual legend { padding:0 4px; font:700 12px var(--font-titulo); color:var(--accent-amber); }
+.dino-manual fieldset.turbo legend { color:var(--azul); }
+.dino-manual label { display:grid; grid-template-columns:14px minmax(0,1fr) 28px; align-items:center; gap:8px; font-size:11px; }
+.dino-manual input[type=range] { width:100%; margin:0; padding:0; accent-color:var(--accent-amber); }
+.dino-manual fieldset.turbo input { accent-color:var(--azul); }
+.dino-manual output { text-align:right; font-variant-numeric:tabular-nums; }
+.dino-manual .dino-aplicar { width:100%; margin-top:8px; }
+.dino-nota { margin:6px 0 0; font-size:11px; color:var(--text-muted); }
+
+.legenda-desbloqueio { margin:12px 0 0; font-size:12px; line-height:18px; color:var(--text-secondary); }
+.toast-container { pointer-events:none; }
+.toast { max-width:320px; }
+@media (max-width:760px) {
+  .studio-wordmark .logo { height:60px; }
+  .opcao .arte { width:56px; height:30px; }
+  .studio-nav .arte { width:44px; height:24px; }
+  .studio-header-actions .btn::before, .file-options summary::before { display:none; }
+  .cp-grid { grid-template-columns:minmax(0,1fr); }
+  .cp-dialog { width:100%; height:100dvh; }
+  .slot-card .slot-car-name { font-size:16px; }
+  .slot-card .slot-controls-row > .adjust-slot { width:100%; justify-content:center; }
+  /* Com "Baixar save (.zip)" a barra de baixo passava da tela */
+  .app-shell:has(.dashboard-grid:not(.is-disabled)) .studio-header-actions { max-width:100%; box-sizing:border-box; padding:6px 4px; gap:4px; }
+  .studio-header-actions .btn, .file-options summary { padding:6px 8px; }
+}
+#faixaPlataforma { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; margin:8px 0; padding:8px 14px; font-size:13px; color:var(--text-primary); background:var(--bg-input); border:1px solid var(--accent-amber); border-radius:8px; }
+#faixaPlataforma strong { color:var(--accent-amber); }
+#faixaPlataforma.so-ver { border-color:#FF8A65; }
+#faixaPlataforma.so-ver strong { color:#FF8A65; }
+body.save-console #tabExtGarage, body.save-console #tabExt2Garage, body.save-console #btnCopyPath { display:none !important; }
+#faixaPlataforma label { display:inline-flex; gap:6px; align-items:center; font-weight:700; }
+#faixaPlataforma select { padding:3px 8px; font:inherit; color:var(--text-primary); background:var(--bg-input); border:1px solid var(--border-strong); border-radius:6px; }
+#faixaPlataforma { align-items:center; }
+
+#painelInicio { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:0 0 12px; padding:10px 14px; font-size:13px; color:var(--text-primary); background:var(--bg-input); border:1px solid var(--border-strong); border-radius:8px; }
+#painelInicio[hidden] { display:none; }
+#painelInicio strong { color:var(--accent-amber); }
+#painelInicio label { display:inline-flex; gap:6px; align-items:center; font-weight:700; }
+#painelInicio select { max-width:100%; padding:3px 8px; font:inherit; color:var(--text-primary); background:var(--bg-input); border:1px solid var(--border-strong); border-radius:6px; }
+#painelInicio small { flex-basis:100%; color:var(--text-muted); }
+
+/* Mapa para escolher onde o carro nasce */
+#panelMap { grid-column:1 / -1; min-width:0; }
+#panelMap:not([hidden]) { display:flex; flex-direction:column; height:max(440px, calc(100dvh - 215px)); overflow:hidden; background:var(--bg-panel); border:1px solid var(--border-strong); border-radius:16px; }
+.mapa-topo small { color:var(--text-muted); }
+.mapa-topo { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; padding:10px 14px; border-bottom:1px solid var(--border-strong); }
+.mapa-topo strong { color:var(--accent-amber); }
+#mapaEscolhido { flex:1; min-width:10ch; font-weight:700; }
+.mapa-corpo { flex:1; min-height:0; display:grid; grid-template-columns:auto minmax(0,1fr); }
+.mapa-legenda { margin:0; padding:12px; list-style:none; overflow:auto; font-size:13px; border-right:1px solid var(--border-strong); }
+.mapa-legenda li { margin:0 0 9px; }
+.mapa-legenda label, .mapa-chave { display:flex; gap:8px; align-items:center; cursor:pointer; }
+.mapa-legenda i { width:13px; height:13px; border-radius:50%; background:var(--cor); border:1px solid #000; }
+.mapa-chave { cursor:default; }
+.mapa-chave span { position:static !important; transform:none !important; animation:none !important; }
+.mapa-area { min-width:0; min-height:0; display:grid; place-items:center; container-type:size; background:#072434; }
+.mapa-quadro { position:relative; width:min(100cqw, 100cqh); aspect-ratio:1; }
+.mapa-quadro img { display:block; width:100%; height:100%; }
+.mapa-pontos { position:absolute; inset:0; cursor:crosshair; }
+.mapa-ponto { position:absolute; width:clamp(11px, 2.3cqmin, 20px); aspect-ratio:1; padding:0; transform:translate(-50%,-50%); background:var(--cor); border:2px solid #05070a; border-radius:50%; cursor:pointer; }
+.mapa-ponto.tipo-corridas { background:radial-gradient(circle, #05070a 28%, var(--cor) 32%); }
+.mapa-ponto.tipo-encontros { border:0; border-radius:0; width:clamp(15px, 3cqmin, 26px); clip-path:polygon(50% 0,62% 36%,100% 38%,70% 61%,81% 98%,50% 76%,19% 98%,30% 61%,0 38%,38% 36%); }
+.mapa-ponto:hover, .mapa-ponto:focus-visible { transform:translate(-50%,-50%) scale(1.45); z-index:2; }
+.mapa-ponto.escolhido { transform:translate(-50%,-50%) scale(1.5); box-shadow:0 0 0 3px #fff; z-index:3; }
+.mapa-nasce, .mapa-agora { position:absolute; display:inline-block; flex:none; width:15px; height:18px; clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%); pointer-events:none; }
+.mapa-nasce { background:#3dff4e; transform:translate(-50%,-135%) rotate(180deg); z-index:4; filter:drop-shadow(0 0 3px #000); }
+.mapa-agora { background:#ff8a00; transform:translate(-50%,-50%); z-index:5; filter:drop-shadow(0 0 3px #000); }
+@media (max-width:700px) {
+  .mapa-corpo { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; }
+  .mapa-legenda { order:2; display:flex; flex-wrap:wrap; gap:6px 14px; max-height:30dvh; border-right:0; border-top:1px solid var(--border-strong); }
+  .mapa-legenda li { margin:0; }
+}
+@media (max-width:700px) {
+  #panelMap:not([hidden]) { height:auto; }
+  .mapa-corpo { grid-template-rows:auto auto; }
+  .mapa-area { aspect-ratio:1; }
+  .mapa-legenda { max-height:none; }
+}
+
+/* Botão de baixar com a seta de formato e opções do save */
+.baixar-grupo { display:flex; align-items:stretch; gap:2px; }
+.baixar-grupo #btnDownloadSave { border-radius:999px 6px 6px 999px; }
+.baixar-grupo #btnDownloadSave[data-formato]::after { content:"→ " attr(data-formato); margin-left:8px; font-size:11px; }
+.baixar-grupo .file-options { display:flex; }
+.baixar-grupo .file-options summary { height:100%; box-sizing:border-box; justify-content:center; min-width:40px; padding:6px 12px; border-radius:6px 999px 999px 6px; }
+.baixar-grupo .file-options summary::before { display:none; }
+.baixar-grupo .file-options summary::after { margin:0; }
+.baixar-grupo .options-menu { right:0; transform:none; max-height:min(70dvh, 520px); overflow:auto; text-align:left; }
+.options-menu #faixaPlataforma { flex-direction:column; align-items:stretch; gap:8px; margin:0; }
+.options-menu #faixaPlataforma label { flex-direction:column; align-items:stretch; }
+.options-menu #faixaPlataforma select { width:100%; min-width:0; }
+.options-menu #faixaPlataforma span { font-size:12px; color:var(--text-muted); }
+/* Configurações da página: só o ícone de opções do jogo, no topo */
+.config-pagina { position:relative; flex-basis:100%; display:flex; justify-content:flex-end; }
+.config-pagina summary { display:flex; align-items:center; justify-content:center; width:56px; height:32px; list-style:none; cursor:pointer; border:1px solid transparent; border-radius:8px; }
+.config-pagina summary::-webkit-details-marker { display:none; }
+.config-pagina summary:hover, .config-pagina[open] summary { background:var(--vidro); border-color:var(--border-strong); }
+.config-pagina summary .arte { width:44px; height:22px; object-fit:contain; }
+:root[data-theme="light"] .config-pagina summary .arte { filter:invert(.75); }
+.menu-pagina { position:absolute; z-index:40; top:calc(100% + 6px); right:0; width:min(240px, 80vw); display:grid; gap:10px; padding:14px; background:var(--bg-panel); border:1px solid var(--border-strong); border-radius:8px; box-shadow:var(--shadow-float); }
+@media (max-width:900px) {
+  .config-pagina { justify-content:flex-start; }
+  .menu-pagina { right:auto; left:0; }
+  .baixar-grupo .options-menu { position:fixed; left:12px; right:12px; bottom:72px; width:auto; }
+}
+.options-menu #btnDownloadGarageDat { order:0 !important; }
+@media (max-width:600px) {
+  .baixar-grupo { min-width:0; }
+  .baixar-grupo #btnDownloadSave[data-formato]::after { content:"●"; margin-left:5px; }
+  .baixar-grupo .file-options summary { min-width:32px; padding:6px 8px; }
+}
+
+/* Carro e lugar ficam no alto da aba Mapa */
+#panelMap #painelInicio { flex:none; margin:0; border:0; border-bottom:1px solid var(--border-strong); border-radius:0; }
+#panelMap #painelInicio small { display:none; }
