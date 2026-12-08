@@ -15,8 +15,10 @@
   <link rel="stylesheet" href="css/car-picker.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Ubuntu:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="css/nfsu.css">
+  <link rel="stylesheet" href="css/extras.css">
 </head>
 <body>
+  <div id="carregando" aria-hidden="true"><img src="assets/jogo/logo.png" alt=""><i></i></div>
   <div class="cenario" aria-hidden="true"></div>
   <div class="app-shell">
     <noscript>
@@ -37,13 +39,12 @@
         </button>
           </div></details>
           <span class="selo-local" title="O editor lê e altera os arquivos na memória do seu navegador."><img class="arte" src="assets/jogo/cadeado.png" alt=""> Edição local no navegador</span>
-          <div id="integrityBadge" class="integrity-pill status-idle" title="Verificação CRC-32"><span class="dot"></span><span id="integrityText">SEM ARQUIVO</span></div>
+          <div id="integrityBadge" class="integrity-pill status-idle" title="Verificação do arquivo"><span class="dot"></span><span id="integrityText">SEM ARQUIVO</span></div>
           <h1 id="studioHeading">Garagem de Bayview</h1>
         </div>
       </div>
       <section class="carrossel" aria-label="Abrir um save">
         <button type="button" class="seta" data-seta="-1" aria-label="Opção anterior"><img class="arte volta" src="assets/jogo/seta.png" alt=""></button>
-        <button id="btnLoadDemo" class="opcao" type="button" hidden title="Abrir um save do início da carreira para experimentar o editor"><img class="arte" src="assets/jogo/demo.png" alt=""><span>Testar demonstração</span></button>
         <div class="topbar-load">
           <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Abrir arquivo de save">
             <input type="file" id="fileInput" hidden />
@@ -88,7 +89,7 @@
             <div class="header-title-row">
               <h2>Perfil e saldo</h2>
             </div>
-            <button type="button" class="help-tip" data-tooltip="Altere o nome do perfil (até 7 caracteres ASCII) e o saldo da carreira. Suas corridas ativas são preservadas." aria-label="Ajuda: Altere o nome do perfil (até 7 caracteres ASCII) e o saldo da carreira. Suas corridas ativas são preservadas.">?</button>
+            <button type="button" class="help-tip" data-tooltip="Mude o nome (até 7 caracteres) e o dinheiro." aria-label="Ajuda: Mude o nome (até 7 caracteres) e o dinheiro.">?</button>
           </div>
           <div class="card-body">
             
@@ -149,7 +150,7 @@
               <h2>Resumo da carreira</h2>
               <span id="stageReadOnlyBadge" class="mode-pill pill-sandbox">ETAPA 1</span>
             </div>
-            <button type="button" class="help-tip" data-tooltip="O progresso corresponde à proporção de vitórias nos 224 eventos principais, como nas estatísticas do jogo. O painel também mostra os carros na garagem, os modelos liberados na concessionária e as lojas descobertas." aria-label="Ajuda: O progresso corresponde à proporção de vitórias nos 224 eventos principais, como nas estatísticas do jogo. O painel também mostra os carros na garagem, os modelos liberados na concessionária e as lojas descobertas.">?</button>
+            <button type="button" class="help-tip" data-tooltip="Vitórias nos 224 eventos principais, carros e lojas." aria-label="Ajuda: Vitórias nos 224 eventos principais, carros e lojas.">?</button>
           </div>
           <div class="card-body overview-body">
             <div class="stats-overview-grid">
@@ -229,7 +230,7 @@
               <button id="btnUnlockAllSlots" class="btn btn-secondary btn-sm" type="button" title="Libera as cinco vagas da garagem da carreira em qualquer save">
                 Liberar as 5 vagas
               </button>
-              <button type="button" class="help-tip" data-tooltip="Gerencie as cinco vagas da carreira e as vagas extras dos arquivos GARAGE.DAT e GARAGE2.DAT. Você pode instalar nove peças únicas do Outrun por carro, aplicar preparação de nível 3, ajustar as curvas da ECU e do turbo ou escolher entre mais de 40 carros predefinidos." aria-label="Ajuda: Gerencie as cinco vagas da carreira e as vagas extras dos arquivos GARAGE.DAT e GARAGE2.DAT. Você pode instalar nove peças únicas do Outrun por carro, aplicar preparação de nível 3, ajustar as curvas da ECU e do turbo ou escolher entre mais de 40 carros predefinidos.">?</button>
+              <button type="button" class="help-tip" data-tooltip="Troque carros e ajuste a preparação de cada vaga." aria-label="Ajuda: Troque carros e ajuste a preparação de cada vaga.">?</button>
             </div>
           </div>
 
@@ -251,7 +252,7 @@
               <h2>Desbloqueios da carreira</h2>
               <span class="mode-pill pill-safe">PRESERVA AS CORRIDAS</span>
             </div>
-            <button type="button" class="help-tip" data-tooltip="Libere peças de carroceria, acessórios e itens visuais de cada carro, marque peças de desempenho como adquiridas e revele as lojas disponíveis na etapa atual. Suas corridas e sua etapa são preservadas." aria-label="Ajuda: Libere peças de carroceria, acessórios e itens visuais de cada carro, marque peças de desempenho como adquiridas e revele as lojas disponíveis na etapa atual. Suas corridas e sua etapa são preservadas.">?</button>
+            <button type="button" class="help-tip" data-tooltip="Libera itens sem mexer nas suas corridas." aria-label="Ajuda: Libera itens sem mexer nas suas corridas.">?</button>
           </div>
           <div class="card-body">
             <p class="panel-intro">
@@ -278,10 +279,6 @@
                 <span class="cat-name">Revelar lojas</span>
                 <span class="cat-sub">Lojas da etapa atual</span>
               </button>
-              <button type="button" class="btn btn-unlock-cat hidden" data-unlock-cat="CAR_LOT_ALL" hidden title="Recurso removido. Os carros da concessionária são liberados com vitórias nos eventos da carreira.">
-                <span class="cat-name">Concessionárias</span>
-                <span class="cat-sub">Removido</span>
-              </button>
             </div>
 
             <button id="btnUnlockAllParts" class="btn btn-amber-outline btn-block mt-md hidden" type="button" hidden>
@@ -297,7 +294,7 @@
               <h2>Carreira 100%</h2>
               <span class="mode-pill pill-sandbox">ETAPA 6</span>
             </div>
-            <button type="button" class="help-tip" data-tooltip="Importa o progresso de um save completo, conclui todas as etapas e eventos, libera as cinco vagas e as peças e eleva o saldo a pelo menos $777.777. Seu nome, seus carros e seus ajustes são preservados." aria-label="Ajuda: Importa o progresso de um save completo, conclui todas as etapas e eventos, libera as cinco vagas e as peças e eleva o saldo a pelo menos $777.777. Seu nome, seus carros e seus ajustes são preservados.">?</button>
+            <button type="button" class="help-tip" data-tooltip="Conclui todas as corridas e mantém seus carros." aria-label="Ajuda: Conclui todas as corridas e mantém seus carros.">?</button>
           </div>
           <div class="card-body sandbox-body">
             <div class="sandbox-feature-list">
@@ -349,19 +346,14 @@
           Restaurar original
         </button><button id="btnDownloadGarageDat" class="btn btn-secondary btn-sm btn-download is-reserved hidden" type="button" title="Baixar o GARAGE.DAT editado">
           Baixar GARAGE.DAT
-        </button><button id="btnLoadStarter" class="btn btn-amber-outline btn-sm hidden" type="button" hidden title="Recurso removido na versão 3.0. Use a demonstração e os desbloqueios de carreira.">
-          Perfil inicial
         </button>
         </div></details></div>
       </div>
     <footer class="app-footer">
       <nav class="hud-links" aria-label="Links do editor">
-        <a href="https://nfs.fandom.com/wiki/Need_for_Speed:_Underground_2/Cars" class="seo-faq-link" target="_blank" rel="noopener">Imagens dos carros</a>
         <a href="guides/" class="pill-guides" target="_blank" rel="noopener">Guias</a>
-        <a href="https://divon.eu/" target="_blank" rel="noopener" class="footer-divon" title="Outros projetos de divon">divon.eu</a>
-        <a href="#helpSummary" class="seo-faq-link">Guia rápido e dúvidas</a>
       </nav>
-      <p class="creditos"><strong>Projeto independente de fãs.</strong> Remake melhorado por <strong>Ericles Gamer</strong> em cima do projeto original de <a href="https://github.com/Starladdey/nfsu2-save-editor" target="_blank" rel="noopener" class="link-amber">Starladdey</a>. Ferramenta comunitária sem fins comerciais e sem vínculo com a Electronic Arts Inc. (EA).</p>
+      <p class="creditos"><strong>Projeto independente de fãs.</strong> Remake melhorado por <strong>Ericles Gamer</strong> em cima do projeto original de <a href="https://github.com/Starladdey/nfsu2-save-editor" target="_blank" rel="noopener" class="link-amber">Starladdey</a>. Ferramenta comunitária sem fins comerciais e sem vínculo com a Electronic Arts Inc. (EA). <a href="https://nfs.fandom.com/wiki/Need_for_Speed:_Underground_2/Cars" target="_blank" rel="noopener" class="link-amber">Imagens dos carros</a></p>
     </footer>
 
     
@@ -447,9 +439,18 @@
   <script src="js/idiomas/ui-2.js" defer></script>
   <script src="js/idiomas/ui-3.js" defer></script>
   <script src="js/idiomas/ui-4.js" defer></script>
+  <script src="js/idiomas/ui-5.js" defer></script>
+  <script src="js/idiomas/ui-6.js" defer></script>
   <script src="js/idiomas/guia-a.js" defer></script>
   <script src="js/idiomas/guia-b.js" defer></script>
   <script src="js/idioma.js" defer></script>
+  <script src="js/versao.js" defer></script>
+  <script src="js/configuracoes.js" defer></script>
   <script src="js/boas-vindas.js" defer></script>
+  <script src="js/arquivos.js" defer></script>
+  <script src="js/carros.js" defer></script>
+  <script src="js/pecas-dados.js" defer></script>
+  <script src="js/visual.js" defer></script>
+  <script src="js/carreira.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // NFSU2 Save Editor — service worker
 // Bump CACHE_NAME when you want to force-clear old caches on all clients.
-const CACHE_NAME = 'nfsu2-save-editor-pt-br-garagem-31';
+const CACHE_NAME = 'nfsu2-save-editor-pt-br-garagem-32';
 
 const PRECACHE = [
   './',
@@ -33,7 +33,6 @@ const PRECACHE = [
   './js/studio.js',
   './js/car-photos.js',
   './js/car-picker.js',
-  './assets/garagem-bayview.webp',
   './assets/carros/106.webp',
   './assets/carros/206.webp',
   './assets/carros/240sx.webp',
@@ -72,9 +71,45 @@ const PRECACHE = [
   './assets/DEMO',
   './assets/JANE',
   './assets/favicon.svg',
-  './assets/favicon-48.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
+  './css/extras.css',
+  './js/versao.js',
+  './js/configuracoes.js',
+  './js/arquivos.js',
+  './js/carros.js',
+  './js/pecas-dados.js',
+  './js/visual.js',
+  './js/carreira.js',
+  './js/dinamometro.js',
+  './js/idiomas/ui-5.js',
+  './js/idiomas/ui-6.js',
+  './js/paginas.js',
+  './assets/fundo-cidade.jpg',
+  './assets/fundos/concessionaria.webp',
+  './assets/fundos/pintura.jpg',
+  './assets/fundos/rua.jpg',
+  './assets/rodas/advan.png',
+  './assets/rodas/bbs.png',
+  './assets/rodas/enkei.png',
+  './assets/rodas/gianelle.png',
+  './assets/rodas/konig.png',
+  './assets/rodas/lexani.png',
+  './assets/rodas/momo.png',
+  './assets/rodas/nfsu.png',
+  './assets/rodas/oasis.png',
+  './assets/rodas/oz.png',
+  './assets/rodas/racinghart.png',
+  './assets/rodas/stock.png',
+  './js/idiomas/paginas/de.js',
+  './js/idiomas/paginas/en.js',
+  './js/idiomas/paginas/es.js',
+  './js/idiomas/paginas/fr.js',
+  './js/idiomas/paginas/ja.js',
+  './js/idiomas/paginas/ru.js',
+  './js/idiomas/paginas/th.js',
+  './js/idiomas/paginas/tr.js',
+  './js/idiomas/paginas/zh.js',
   './manifest.webmanifest'
 ];
 

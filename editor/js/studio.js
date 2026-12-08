@@ -46,7 +46,6 @@
   new MutationObserver(schedule).observe(slots, {childList: true});
   new MutationObserver(schedule).observe(dashboard, {attributes:true, attributeFilter:['class']});
   new MutationObserver(schedule).observe(document.querySelector('#fileStatusSub'), {childList:true,characterData:true,subtree:true});
-  document.querySelector('a[href="#helpSummary"]').addEventListener('click', () => {document.querySelector('#about').open = true;});
   // Os dois menus (save e página) fecham com clique fora ou Esc.
   for (const menu of document.querySelectorAll('.file-options, .config-pagina')) {
     document.addEventListener('click', e => {if (!menu.contains(e.target)) menu.open = false;});

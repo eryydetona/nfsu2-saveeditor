@@ -543,7 +543,7 @@
     return null;
   }
 
-  window.plataformas = { identificar, paraPC, paraPS2, paraGC, SAIDAS, abrirZip, fazerZip, crcEA, montarPC, pcParaPs2, gcParaPs2, ps2ParaGc, comprimir, descomprimir, abrirMax, fazerMax, PC_TAM };
+  window.plataformas = { assinar, identificar, paraPC, paraPS2, paraGC, SAIDAS, abrirZip, fazerZip, crcEA, montarPC, pcParaPs2, gcParaPs2, ps2ParaGc, comprimir, descomprimir, abrirMax, fazerMax, PC_TAM };
 
   // ---------- ligação com a página ----------
   const entrada = document.getElementById('fileInput');
@@ -624,7 +624,9 @@
   };
   const repassar = () => {
     repassando = true;
+    entrada.dataset.repasse = '1';
     entrada.dispatchEvent(new Event('change', { bubbles: true }));
+    delete entrada.dataset.repasse;
     repassando = false;
   };
 
@@ -639,10 +641,28 @@
   }
   const anunciar = save => document.dispatchEvent(new CustomEvent('saveaberto', { detail: save }));
 
+  // Trocou de perfil dentro do .zip: avisa os painéis qual save está na tela.
+  let abertos = [];
+  document.getElementById('zipProfileSelect')?.addEventListener('change', e => {
+    const escolhido = e.target.selectedOptions[0];
+    const nomes = [escolhido?.value, escolhido?.textContent.trim()].filter(Boolean);
+    setTimeout(async () => {
+      for (const a of abertos) {
+        const d = new Uint8Array(await a.arrayBuffer());
+        if (!comeca(d, 'PK')) continue;
+        const itens = await abrirZip(d).catch(() => []);
+        const x = itens.find(i => i.dados.length === PC_TAM && comeca(i.dados, '20CM')
+          && nomes.some(n => n === i.nome || n.includes(i.nome.split('/').pop())));
+        if (x) return anunciar(x.dados);
+      }
+    }, 300);
+  });
+
   let repassando = false;
   document.addEventListener('change', async e => {
     if (e.target !== entrada || repassando) return;
     const arquivos = [...entrada.files];
+    abertos = arquivos;
     atual = null;
     destino = 'original';
     faixa();
@@ -706,10 +726,17 @@
   // o editor avisa para copiar para a pasta do PC com o nome interno: aqui não vale
   const limparAvisoDoPC = () => document.querySelectorAll('#toastContainer > *')
     .forEach(x => { if (x.textContent.includes('%LOCALAPPDATA%')) x.remove(); });
+  const renomear = nome => {
+    const escolhido = window.nomeDoArquivo?.();
+    return escolhido ? nome.replace(/^.*?(?= - NFSU2 - @ERICLESGAMER)/, () => escolhido) : nome;
+  };
+  const avisarDownload = (blob, nome) => document.dispatchEvent(new CustomEvent('baixou', { detail: { blob, nome } }));
   function baixar(bytes, nome) {
     const a = document.createElement('a');
-    a.href = criar(new Blob([bytes], { type: 'application/octet-stream' }));
-    a.download = nome;
+    const blob = new Blob([bytes], { type: 'application/octet-stream' });
+    a.href = criar(blob);
+    a.download = renomear(nome);
+    avisarDownload(blob, a.download);
     document.body.append(a);
     clicar.call(a);
     a.remove();
@@ -779,20 +806,26 @@
   }).observe(revisao, { subtree: true, childList: true, characterData: true });
 
   HTMLAnchorElement.prototype.click = function () {
-    if (this.download) this.download = marcar(this.download);
-    const ajustar = !!window.inicioNoJogo?.temAjuste();
+    if (this.download) this.download = renomear(marcar(this.download));
+    const ajustar = [window.inicioNoJogo, ...(window.ajustesNoDownload || [])].filter(a => a?.temAjuste());
     const converter = !!atual;
     const blob = converter && this.download && !/\.json$|\.bak\b/i.test(this.download) ? blobs.get(this.href) : null;
-    if (!blob) return clicar.call(this);
+    if (!blob) {
+      if (this.download && blobs.has(this.href)) avisarDownload(blobs.get(this.href), this.download);
+      return clicar.call(this);
+    }
     const nome = this.download;
     saveEditado(blob).then(async depois => {
       if (!depois) { baixar(blob, nome); return; }
       let ajuste = null;
-      if (ajustar) {
-        ajuste = window.inicioNoJogo.aplicar(depois);
-        depois = assinar(ajuste.save, false);
-        if (ajuste.aviso.length) avisar('Ao entrar no jogo: ' + ajuste.aviso.join('; '), true);
-        if (ajuste.feito.length) avisar('Ao entrar no jogo: ' + ajuste.feito.join(', '));
+      for (const a of ajustar) {
+        const r = a.aplicar(depois);
+        if (r.save === depois) continue;
+        ajuste = true;
+        depois = assinar(r.save, false);
+        const titulo = a.titulo || 'Ao entrar no jogo';
+        if (r.aviso.length) avisar(titulo + ': ' + r.aviso.join('; '), true);
+        if (r.feito.length) avisar(titulo + ': ' + r.feito.join(', '));
       }
       // save de PC sem conversão: devolve o mesmo pacote, só com a carreira ajustada
       if (atual.pc && (destino === 'original' || (destino === 'pc' && /\.zip$/i.test(nome)))) {
@@ -800,6 +833,13 @@
         if (!comeca(d, 'PK')) { baixar(ajuste ? depois : blob, nome); return; }
         const itens = await abrirZip(d);
         if (ajuste) itens.find(i => i.dados.length === PC_TAM && comeca(i.dados, '20CM')).dados = depois;
+        // ajustes feitos em outros perfis do mesmo .zip
+        for (const item of itens.filter(i => i.dados.length === PC_TAM && comeca(i.dados, '20CM')).slice(1)) {
+          for (const a of window.ajustesNoDownload || []) {
+            const r = a.temAjuste() && a.aplicar(item.dados);
+            if (r && r.save !== item.dados) { item.dados = assinar(r.save, false); ajuste = true; }
+          }
+        }
         const levou = levarPecas(itens);
         baixar(ajuste || levou ? fazerZip(itens) : blob, nome);
         if (levou) avisar('A versão especial do carro foi junto para a vaga nova.');

@@ -19,11 +19,9 @@
     return [0, 4, 8].map(i => v.getFloat32(POSICAO + i, true));
   };
 
-  // Pontos do mapa do jogo, dois pontos já testados e, depois, os que você guardar.
+  // Pontos do mapa do jogo e, depois, os que você guardar.
   const PRONTOS = [
     ...(window.MAPA_BAYVIEW?.lugares || []),
-    { nome: 'Ponto de teste 1', semMapa: true, xyz: [-1185.8, 559.4, 30.7] },
-    { nome: 'Ponto de teste 2', semMapa: true, xyz: [446.7, -1526, 14] },
   ];
   const CHAVE = 'lugares-no-mapa';
   const meus = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } };

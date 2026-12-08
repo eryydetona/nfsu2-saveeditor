@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/landing.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Ubuntu:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="css/guias.css">
+  <link rel="stylesheet" href="css/extras.css">
   <style>
     .linha-som { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-subtle); }
     .linha-som select { padding:6px 10px; color:var(--text-primary); background:var(--bg-input); border:1px solid var(--border-strong); border-radius:6px; }
@@ -61,5 +62,7 @@
     document.getElementById('voltar').onclick = () => { localStorage.removeItem('sons-escolha'); montar(); };
     montar();
   </script>
+  <script src="js/idioma.js"></script>
+  <script src="js/paginas.js"></script>
 </body>
 </html>

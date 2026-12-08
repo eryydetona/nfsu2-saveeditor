@@ -125,6 +125,76 @@
   });
   aba.querySelector('#mapaLimpar').addEventListener('click', () => escolher(''));
 
+  // ---------- zoom e arrastar ----------
+  const area = aba.querySelector('.mapa-area');
+  const quadro = aba.querySelector('.mapa-quadro');
+  area.insertAdjacentHTML('afterbegin', `<div class="mapa-zoom">
+    <button type="button" data-zoom="1.5" aria-label="Aproximar" title="Aproximar">+</button>
+    <button type="button" data-zoom="0.667" aria-label="Afastar" title="Afastar">−</button>
+    <button type="button" data-zoom="0" aria-label="Ver o mapa inteiro" title="Ver o mapa inteiro">⤢</button></div>`);
+  let escala = 1, dx = 0, dy = 0, arrastou = false;
+  const dedos = new Map();
+  function posicionarMapa() {
+    const w = quadro.offsetWidth, h = quadro.offsetHeight;
+    escala = Math.min(8, Math.max(1, escala));
+    dx = Math.min(0, Math.max(w * (1 - escala), dx));
+    dy = Math.min(0, Math.max(h * (1 - escala), dy));
+    quadro.style.transform = escala === 1 ? '' : `translate(${dx}px, ${dy}px) scale(${escala})`;
+    quadro.style.setProperty('--zoom', escala);
+    area.classList.toggle('ampliado', escala > 1);
+  }
+  /** Aproxima mantendo parado o ponto (x, y) da tela. */
+  function zoom(fator, x, y) {
+    const caixa = quadro.getBoundingClientRect();
+    const antes = escala;
+    const nova = Math.min(8, Math.max(1, fator ? escala * fator : 1));
+    const px = (x - caixa.left) / antes, py = (y - caixa.top) / antes;
+    const origemX = caixa.left - dx, origemY = caixa.top - dy;
+    escala = nova;
+    dx = x - origemX - px * nova;
+    dy = y - origemY - py * nova;
+    posicionarMapa();
+  }
+  area.querySelector('.mapa-zoom').addEventListener('click', e => {
+    const b = e.target.closest('[data-zoom]');
+    if (!b) return;
+    const caixa = area.getBoundingClientRect();
+    zoom(Number(b.dataset.zoom), caixa.left + caixa.width / 2, caixa.top + caixa.height / 2);
+  });
+  quadro.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoom(e.deltaY < 0 ? 1.25 : 0.8, e.clientX, e.clientY);
+  }, { passive: false });
+  quadro.addEventListener('pointerdown', e => {
+    dedos.set(e.pointerId, [e.clientX, e.clientY]);
+    if (dedos.size === 1) arrastou = false;
+  });
+  window.addEventListener('pointermove', e => {
+    const antes = dedos.get(e.pointerId);
+    if (!antes) return;
+    const agora = [e.clientX, e.clientY];
+    if (dedos.size === 2) {
+      const outro = [...dedos].find(([id]) => id !== e.pointerId)[1];
+      const d0 = Math.hypot(antes[0] - outro[0], antes[1] - outro[1]), d1 = Math.hypot(agora[0] - outro[0], agora[1] - outro[1]);
+      if (d0) zoom(d1 / d0, (agora[0] + outro[0]) / 2, (agora[1] + outro[1]) / 2);
+      arrastou = true;
+    } else if (escala > 1) {
+      const mx = agora[0] - antes[0], my = agora[1] - antes[1];
+      if (!arrastou && Math.hypot(mx, my) < 4) return;
+      arrastou = true;
+      dx += mx;
+      dy += my;
+      posicionarMapa();
+    }
+    dedos.set(e.pointerId, agora);
+  });
+  const soltar = e => dedos.delete(e.pointerId);
+  window.addEventListener('pointerup', soltar);
+  window.addEventListener('pointercancel', soltar);
+  // depois de arrastar, o clique não escolhe um lugar sem querer
+  quadro.addEventListener('click', e => { if (arrastou) { e.stopPropagation(); e.preventDefault(); arrastou = false; } }, true);
+  quadro.addEventListener('dragstart', e => e.preventDefault());
+
   window.mapaDeBayview = {
     atualizar(novo) {
       pedido = novo;

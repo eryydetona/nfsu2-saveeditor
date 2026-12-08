@@ -102,7 +102,6 @@
   }
   document.getElementById('fileInput').addEventListener('change', e => abrir(e.target.files[0]), true);
   document.getElementById('dropZone').addEventListener('drop', e => abrir(e.dataTransfer.files[0]), true);
-  document.getElementById('btnLoadDemo').addEventListener('click', () => abrir(), true);
   document.getElementById('zipProfileSelect').addEventListener('change', () => abrir(), true);
 
   new MutationObserver(registros => {

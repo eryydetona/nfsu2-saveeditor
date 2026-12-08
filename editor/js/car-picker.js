@@ -16,7 +16,8 @@
       </header>
       <div class="cp-tools">
         <label><span>Buscar no catálogo</span><input type="search" placeholder="Modelo, fabricante ou piloto" autocomplete="off" aria-controls="cp-grid"></label>
-        <label><span>Categoria</span><select aria-controls="cp-grid"></select></label>
+        <label><span>Categoria</span><select class="cp-categoria" aria-controls="cp-grid"></select></label>
+        <label><span>Marca</span><select class="cp-marca" aria-controls="cp-grid"></select></label>
       </div>
       <div class="cp-results-line"><span class="cp-count" role="status"></span><a href="https://nfs.fandom.com/wiki/Need_for_Speed:_Underground_2/Cars" target="_blank" rel="noopener">Imagens do jogo · Need for Speed Wiki</a></div>
       <div id="cp-grid" class="cp-grid"></div>
@@ -27,13 +28,20 @@
     </div>`;
   document.body.append(dialog);
   const search = dialog.querySelector('input');
-  const category = dialog.querySelector('select');
+  const category = dialog.querySelector('.cp-categoria');
+  const brand = dialog.querySelector('.cp-marca');
   const results = dialog.querySelector('.cp-grid');
   const count = dialog.querySelector('.cp-count');
   const apply = dialog.querySelector('.cp-apply');
   const selectionTitle = dialog.querySelector('.cp-selection strong');
   const selectionNote = dialog.querySelector('.cp-selection span');
   let session = null;
+
+  const BRANDS = ['Acura', 'Audi', 'Cadillac', 'Ford', 'Honda', 'Hummer', 'Hyundai', 'Infiniti', 'Lexus', 'Lincoln',
+    'Mazda', 'Mitsubishi', 'Nissan', 'Opel', 'Peugeot', 'Pontiac', 'Subaru', 'Toyota', 'Vauxhall', 'Volkswagen'];
+  const brandOf = name => BRANDS.find(b => new RegExp('\\b' + b + '\\b', 'i').test(name)) || '';
+  const FAVORITES = '__favoritos';
+  const favorites = () => { try { return new Set(JSON.parse(localStorage.getItem('carros-favoritos')) || []); } catch { return new Set(); } };
 
   const fold = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
   const slotNumber = card => card.querySelector('.slot-num')?.textContent.match(/\d+/)?.[0] || '';
@@ -76,8 +84,11 @@
 
   function renderCards() {
     const tokens = fold(search.value.trim()).split(/\s+/).filter(Boolean);
+    const starred = favorites();
     const filtered = session.options.filter(option =>
-      (!category.value || category.value === option.group) && tokens.every(token => option.search.includes(token)));
+      (!category.value || (category.value === FAVORITES ? starred.has(option.name) : category.value === option.group))
+      && (!brand.value || brandOf(option.name) === brand.value)
+      && tokens.every(token => option.search.includes(token)));
     if (!filtered.includes(session.selected)) session.selected = null;
     const fragment = document.createDocumentFragment();
     for (const option of filtered) {
@@ -100,6 +111,26 @@
         session.selected = option;
         updateSelection();
       });
+      const star = document.createElement('span');
+      star.className = 'cp-star';
+      star.setAttribute('role', 'button');
+      star.tabIndex = 0;
+      star.title = 'Favorito';
+      star.setAttribute('aria-pressed', String(starred.has(option.name)));
+      star.textContent = starred.has(option.name) ? '★' : '☆';
+      const toggle = event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const all = favorites();
+        if (!all.delete(option.name)) all.add(option.name);
+        localStorage.setItem('carros-favoritos', JSON.stringify([...all]));
+        if (category.value === FAVORITES) return renderCards();
+        star.textContent = all.has(option.name) ? '★' : '☆';
+        star.setAttribute('aria-pressed', String(all.has(option.name)));
+      };
+      star.addEventListener('click', toggle);
+      star.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') toggle(event); });
+      card.append(star);
       fragment.append(card);
     }
     if (!filtered.length) {
@@ -133,7 +164,7 @@
     const occupied = card.classList.contains('status-in_use');
     const locked = card.classList.contains('status-locked');
     session = {
-      select, number, trigger, options, selected: null,
+      select, number, trigger, options, selected: null, current: occupied ? current : '',
       currentNote: occupied ? `Nesta vaga: ${current}` : current,
       changeNote: occupied ? `Substitui ${current} na vaga ${number}.` :
         locked ? `O carro será colocado na vaga bloqueada ${number}.` : `O carro ocupará a vaga ${number}.`
@@ -141,7 +172,9 @@
     dialog.querySelector('#cp-slot').textContent = `Garagem · Vaga ${number}`;
     apply.textContent = `Aplicar na vaga ${number}`;
     search.value = '';
-    category.replaceChildren(new Option('Todas as categorias', ''));
+    category.replaceChildren(new Option('Todas as categorias', ''), new Option('★ Favoritos', FAVORITES));
+    brand.replaceChildren(new Option('Todas as marcas', ''),
+      ...[...new Set(options.map(option => brandOf(option.name)).filter(Boolean))].sort().map(name => new Option(name, name)));
     for (const group of new Set(options.map(option => option.group).filter(Boolean))) {
       category.add(new Option(groups[group] || group, group));
     }
@@ -199,10 +232,13 @@
   });
   search.addEventListener('input', renderCards);
   category.addEventListener('change', renderCards);
-  apply.addEventListener('click', () => {
+  brand.addEventListener('change', renderCards);
+  apply.addEventListener('click', async () => {
     if (!session?.selected) return;
-    const { select, selected } = session;
+    const { select, selected, number, current } = session;
     dialog.close();
+    // vaga ocupada: mostra o carro que sai e o que entra
+    if (current && window.carros && !await window.carros.confirmar(current, selected.name, `Substitui ${current} na vaga ${number}.`)) return;
     if (!select.isConnected || select.matches(':disabled')) return;
     select.value = selected.value;
     if (select.value === selected.value) select.dispatchEvent(new Event('change', { bubbles: true }));
