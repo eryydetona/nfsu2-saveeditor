@@ -26,7 +26,7 @@
       button.type = 'button';
       button.className = 'adjust-slot btn btn-secondary';
       button.textContent = 'Ajustes da vaga';
-      button.setAttribute('aria-label', 'Ajustes da ' + number.toLowerCase());
+      button.setAttribute('aria-label', 'Ajustes da vaga ' + number.replace(/\D/g, ''));
       function update() {
         const open = expanded.has(number);
         card.classList.toggle('show-adjustments', open);

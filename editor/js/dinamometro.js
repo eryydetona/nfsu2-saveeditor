@@ -12,7 +12,7 @@
 
   // O bloco do dinamômetro tem 5 registros (um por tipo de prova) de 41 bytes; a curva são os 18 últimos.
   function ler(cartao) {
-    const exportar = [...cartao.querySelectorAll('button')].find(b => b.textContent.trim() === 'Exportar .json');
+    const exportar = cartao.querySelector('.btn-slot-export');
     if (!exportar || exportar.disabled) return null;
     const avisos = document.getElementById('toastContainer');
     const antes = new Set(avisos.children);

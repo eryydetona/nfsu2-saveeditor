@@ -50,8 +50,14 @@
   const selLugar = painel.querySelector('#inicioLugar');
   const btnApagar = painel.querySelector('#inicioApagar');
 
-  const nomeNaTela = k => container.querySelectorAll('.slot-card')[k]?.querySelector('.slot-car-name')
-    ?.textContent.replace('Ver no YouTube', '').trim();
+  // Só as vagas ocupadas, e sem o texto do link de vídeo (que muda conforme o idioma).
+  const nomeNaTela = k => {
+    const cartao = container.querySelectorAll('.slot-card')[k];
+    const titulo = cartao?.matches('.status-in_use') && cartao.querySelector('.slot-car-name')?.cloneNode(true);
+    if (!titulo) return '';
+    titulo.querySelector('.link-video')?.remove();
+    return titulo.textContent.trim();
+  };
 
   function preencher() {
     painel.hidden = !aberto;
@@ -60,7 +66,7 @@
     const opcoes = [new Option(atual === undefined ? 'Manter o atual' : `Manter (vaga ${atual + 1})`, '')];
     for (let k = 0; k < 5; k++) {
       const nome = nomeNaTela(k);
-      if (nome && !/^Vaga (vazia|bloqueada)/i.test(nome)) opcoes.push(new Option(`Vaga ${k + 1}: ${nome}`, String(k)));
+      if (nome) opcoes.push(new Option(`Vaga ${k + 1}: ${nome}`, String(k)));
     }
     selCarro.replaceChildren(...opcoes);
     if (![...selCarro.options].some(o => o.value === carro)) carro = '';

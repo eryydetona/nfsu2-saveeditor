@@ -407,3 +407,28 @@ body.save-console #tabExtGarage, body.save-console #tabExt2Garage, body.save-con
 /* guia "Como usar o editor" */
 #about .faq-grid > .faq-grupo { grid-column:1 / -1; margin:18px 0 0; color:var(--accent-amber); font-style:italic; font-size:1.15rem; border-bottom:1px solid var(--border-strong); padding-bottom:6px; }
 #about .guia-passos { margin:0 0 12px; padding-left:22px; line-height:1.9; }
+
+/* idiomas e janela de entrada */
+.menu-pagina .escolher-idioma, #boasVindas select { padding:8px 10px; border-radius:8px; border:1px solid var(--border-strong); background:#12161d; color:#fff; font:inherit; }
+#boasVindas { width:min(520px, 100% - 24px); max-height:calc(100dvh - 24px); overflow:auto; padding:18px 20px 16px; border:1px solid var(--border-strong); border-radius:14px; background:#10141b; color:#fff; text-align:center; }
+#boasVindas[open] { display:flex; flex-direction:column; gap:12px; }
+#boasVindas::backdrop { background:rgba(0,0,0,.72); backdrop-filter:blur(3px); }
+#boasVindas .bv-fechar { position:absolute; top:8px; right:10px; width:36px; height:36px; border:0; background:none; color:#fff; font-size:24px; cursor:pointer; }
+#boasVindas .bv-idioma { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 36px; }
+#boasVindas .bv-soltar { display:flex; flex-direction:column; align-items:center; gap:8px; padding:22px 16px; border:2px dashed var(--accent-amber); border-radius:12px; background:rgba(255,255,255,.04); color:#fff; font:inherit; cursor:pointer; }
+#boasVindas .bv-soltar img { width:96px; height:auto; }
+#boasVindas .bv-soltar strong { color:var(--accent-amber); font-style:italic; font-size:1.1rem; line-height:1.35; }
+#boasVindas .bv-soltar:hover, #boasVindas.bv-arrastando .bv-soltar { background:rgba(182,227,106,.14); }
+#boasVindas p { margin:0; opacity:.85; }
+#boasVindas .bv-canal { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 8px; padding:12px; border-radius:10px; background:#e0182d; color:#fff; font-weight:700; text-decoration:none; }
+#boasVindas .bv-canal small { width:100%; font-weight:400; opacity:.9; }
+:root:lang(en) [data-feito]::after { content:'✓ Unlocked'; }
+:root:lang(es) [data-feito]::after { content:'✓ Liberado'; }
+:root:lang(fr) [data-feito]::after { content:'✓ Débloqué'; }
+:root:lang(de) [data-feito]::after { content:'✓ Frei'; }
+:root:lang(ru) [data-feito]::after { content:'✓ Открыто'; }
+:root:lang(tr) [data-feito]::after { content:'✓ Açıldı'; }
+:root:lang(zh) [data-feito]::after { content:'✓ 已解锁'; }
+:root:lang(ja) [data-feito]::after { content:'✓ 解放済み'; }
+:root:lang(th) [data-feito]::after { content:'✓ ปลดแล้ว'; }
+#boasVindas { position:fixed; inset:0; margin:auto; height:fit-content; }

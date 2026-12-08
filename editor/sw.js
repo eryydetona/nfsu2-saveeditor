@@ -1,6 +1,6 @@
 // NFSU2 Save Editor — service worker
 // Bump CACHE_NAME when you want to force-clear old caches on all clients.
-const CACHE_NAME = 'nfsu2-save-editor-pt-br-garagem-30';
+const CACHE_NAME = 'nfsu2-save-editor-pt-br-garagem-31';
 
 const PRECACHE = [
   './',
@@ -9,6 +9,14 @@ const PRECACHE = [
   './css/landing.css',
   './js/app.bundle.min.js',
   './js/plataformas.js',
+  './js/idioma.js',
+  './js/boas-vindas.js',
+  './js/idiomas/ui-1.js',
+  './js/idiomas/ui-2.js',
+  './js/idiomas/ui-3.js',
+  './js/idiomas/ui-4.js',
+  './js/idiomas/guia-a.js',
+  './js/idiomas/guia-b.js',
   './js/inicio.js',
   './js/mapa-lugares.js',
   './js/mapa.js',
